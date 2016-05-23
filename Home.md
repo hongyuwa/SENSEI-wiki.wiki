@@ -1,3 +1,5 @@
+Welcome to the SENSEI wiki!
+
 # SENSEI Wiki
 
 ### Prerequisites
@@ -7,7 +9,7 @@ You must have:
 * A text editor, Vim, gVim, Emacs, etc...
 * [pFunit]
 
-h3 Setting up your [bashrc]
+### Setting up your [bashrc]
 
 h3 Setting up on [NCSU ARC]
 
