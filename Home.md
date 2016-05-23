@@ -2,14 +2,14 @@ Welcome to the SENSEI wiki!
 
 # SENSEI Wiki
 
-### Prerequisites
+h3 Prerequisites
 You must have:
 * Git installed on your system
 * [GCC] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or [ifort] >= 14.0
 * A text editor, Vim, gVim, Emacs, etc...
 * [pFunit]
 
-### Setting up your [bashrc]
+h3 Setting up your [bashrc]
 
 h3 Setting up on [NCSU ARC]
 
