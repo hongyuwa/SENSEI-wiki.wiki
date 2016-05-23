@@ -1,19 +1,17 @@
-Welcome to the SENSEI wiki!
+# SENSEI Wiki
 
-h1 SENSEI Wiki
-
-h3 Prerequisites
+### Prerequisites
 You must have:
 * Git installed on your system
 * [GCC] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or [ifort] >= 14.0
 * A text editor, Vim, gVim, Emacs, etc...
 * [pFunit]
 
-h3 Setting up your [bashrc]
+### Setting up your [bashrc]
 
-h3 Setting up on [NCSU ARC]
+### Setting up on [NCSU ARC]
 
-h3 Setting up your text editor
+### Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
 
@@ -24,7 +22,7 @@ See the following for helpful configuration files.
 You could also use gedit or any other text editor you wish.
 Do note that the current version of gedit has a bug where tabs don't automatically get turned into spaces.
 
-h3 Checking out SENSEI
+### Checking out SENSEI
 
 SENSEI uses the Git distributed version control system ( DVCS ).
 With Subversion, you 'check out' a repository, with Git, you 'clone' your repository.
@@ -44,17 +42,17 @@ If you leave <path-to-local-repository> blank, Git will create the SENSEI direct
 
 For more information on using Git, see [Setting up Git]
 
-h3 [Building SENSEI]
+### [Building SENSEI]
 
-h3 [Building SENSEI after updates]
+### [Building SENSEI after updates]
 
-h3 [Building Doxygen Documentation]
+### [Building Doxygen Documentation]
 
-h3 [Monitoring CI Builds]
+### [Monitoring CI Builds]
 
-h3 [Adding Directories and Files to SENSEI]
+### [Adding Directories and Files to SENSEI]
 
-h3 Coding Standard
+### Coding Standard
 NB: If you push a commit that has lines longer than 80 characters or that have trailing whitespace, the commit will be rejected and you will have to rewrite your history to get your commits pushed.
 This is a huge pain.  Therefore, avoid having to do it by following the coding standard.
 
@@ -65,6 +63,6 @@ This is a huge pain.  Therefore, avoid having to do it by following the coding s
 * File names match module names.
 * Name all Fortran files with a .f90 file extension to indicate free format files.
 
-h3 [TODO's]
+### [TODO's]
 
-h3 [Indexing Documentation]
+### [Indexing Documentation]
