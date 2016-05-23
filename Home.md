@@ -7,7 +7,7 @@ You must have:
 * A text editor, Vim, gVim, Emacs, etc...
 * [pFunit]
 
-### Setting up your [bashrc]
+h3 Setting up your [bashrc]
 
 h3 Setting up on [NCSU ARC]
 
