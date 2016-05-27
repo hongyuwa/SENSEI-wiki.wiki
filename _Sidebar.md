@@ -6,3 +6,4 @@ SENSEI
 - [[Bashrc]]
 - [[NCSU ARC]]
 - [[Setting up GVIM]]
+- [[Setting up Emacs]]
