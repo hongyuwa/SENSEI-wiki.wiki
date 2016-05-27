@@ -5,9 +5,16 @@
 Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
 
 ## Discretization
-- 2D / 3D
-- Structured
-- Single-Block / Multi-Block
+- Grids:
+    - 2D / 3D
+    - Structured
+    - Single-Block / Multi-Block
+- Governing Equations:
+    - Euler / Navier-Stokes Equations
+- Assumptions:
+    - Perfect Gas
+    - Negligible Body Forces
+
 
 ### Prerequisites
 You must have:
