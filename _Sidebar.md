@@ -1,2 +1,4 @@
-* [[Home|Home]]
-* GCC
+SENSEI
+=======
+- [[Home]]
+- [[GCC]]
