@@ -1,6 +1,4 @@
-Welcome to the SENSEI wiki!
-
-# SENSEI Wiki
+# SENSEI
 
 ### Prerequisites
 You must have:
