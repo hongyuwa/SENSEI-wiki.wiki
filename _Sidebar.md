@@ -12,3 +12,4 @@ SENSEI
 - [[Building SENSEI after Updates]]
 - [[Building Doxygen Documentation]]
 - [[Monitoring Ci Builds]]
+- [[Adding Directories and Files to SENSEI]]
