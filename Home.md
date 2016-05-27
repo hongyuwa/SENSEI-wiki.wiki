@@ -11,6 +11,8 @@ Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using]
     - Single-Block / Multi-Block
 - Governing Equations:
     - Euler / Navier-Stokes Equations
+- Assumptions:
+    - Perfect Gas, Negligible Body Forces
 - Inviscid Fluxes:
     - Roe
     - Van Leer
@@ -27,8 +29,6 @@ Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using]
     - Michalak
 - Viscous Fluxes:
     - Green-Gauss Gradients
-- Assumptions:
-    - Perfect Gas, Negligible Body Forces
 
 
 ### Prerequisites
