@@ -5,3 +5,4 @@ SENSEI
 - [[pFunit]]
 - [[Bashrc]]
 - [[NCSU ARC]]
+- [[Setting up GVIM]]
