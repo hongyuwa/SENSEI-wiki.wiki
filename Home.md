@@ -11,9 +11,24 @@ Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using]
     - Single-Block / Multi-Block
 - Governing Equations:
     - Euler / Navier-Stokes Equations
+- Inviscid Fluxes:
+    - Roe
+    - Van Leer
+    - Steger-Warming
+    - Steger-Warming + Buning SP Fix
+    - AUSM
+    - AUSM+
+- Slope Limiters:
+    - OSPRE
+    - Van Albada
+    - Van Leer
+    - minmod
+    - superbee
+    - Michalak
+- Viscous Fluxes:
+    - Green-Gauss Gradients
 - Assumptions:
-    - Perfect Gas
-    - Negligible Body Forces
+    - Perfect Gas, Negligible Body Forces
 
 
 ### Prerequisites
