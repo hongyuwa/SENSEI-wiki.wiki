@@ -8,3 +8,4 @@ SENSEI
 - [[Setting up GVIM]]
 - [[Setting up Emacs]]
 - [[Cloning on Windows with TortoiseGit]]
+- [[Building SENSEI]]
