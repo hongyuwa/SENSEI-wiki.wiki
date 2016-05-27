@@ -1,6 +1,6 @@
 # SENSEI
 
-**SENSEI** is a 2D/3D **S**tructured **E**uler / **N**avier-**S**tokes **E**xplicit / **I**mplicit Finite Volume 
+**SENSEI**: **S**tructured, **E**uler / **N**avier-**S**tokes, **E**xplicit / **I**mplicit, Finite Volume Solver  
 
 
 ### Prerequisites
