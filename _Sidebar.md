@@ -1,6 +1,7 @@
 SENSEI
 =======
 - [[Home]]
+- [[Getting Started]]
 - [[GCC]]
 - [[pFunit]]
 - [[Bashrc]]
