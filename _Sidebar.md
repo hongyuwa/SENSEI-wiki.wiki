@@ -15,3 +15,4 @@ SENSEI
 - [[Adding Directories and Files to SENSEI]]
 - [[80 Column Line Limit]]
 - [[TODO's]]
+- [[Indexing Documentation]]
