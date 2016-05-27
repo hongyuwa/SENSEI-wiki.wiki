@@ -4,6 +4,8 @@
 
 Jump to: [Discretization](#browser--platform-support) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
 
+## Browser / Platform Support
+
 ### Prerequisites
 You must have:
 * Git installed on your system
