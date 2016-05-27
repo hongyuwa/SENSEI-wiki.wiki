@@ -5,6 +5,9 @@
 Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
 
 ## Discretization
+- 2D / 3D
+- Structured
+- Single-Block / Multi-Block
 
 ### Prerequisites
 You must have:
