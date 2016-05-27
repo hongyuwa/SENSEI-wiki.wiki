@@ -1,3 +1,4 @@
+[[|GCC]]
 ## GCC
 
 GCC version 4.7.4 or greater is required.
