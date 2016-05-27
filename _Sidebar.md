@@ -9,3 +9,4 @@ SENSEI
 - [[Setting up Emacs]]
 - [[Cloning on Windows with TortoiseGit]]
 - [[Building SENSEI]]
+- [[Bulding SENSEI after Updates]]
