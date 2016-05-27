@@ -6,15 +6,14 @@ Jump to: [Prerequisites](#prerequisites) - [Installing](#installing) - [Using](#
 - A text editor, Vim, gVim, Emacs, etc...
 - [pFunit]
 
-For more information on using Git, see [Setting up Git]
+For more information on using Git, see [Joe's Guide to Git]
 ## Setting up your .bashrc
 
 ### Additions to your .bashrc file. 
 Since the AOE CFD lab computers default to a bash environment,
-we'll set up some environment variables and aliases in .bashrc.
-( The . in front of the filename indicates it is a hidden file )
+we'll set up some environment variables and aliases in the .bashrc file.
 
-Open up a terminal and open .bashrc with a text editor.
+1. Open up a terminal and open .bashrc with a text editor.
 
 We need to prepend our custom built GCC (4.7.4) compiler collection and its libraries to our PATH as well our custom built Doxygen.  In addition, the location of the pFUnit directory must be known.
 
