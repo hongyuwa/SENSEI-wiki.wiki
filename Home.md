@@ -2,7 +2,7 @@
 
 **SENSEI**: **S**tructured, **E**uler / **N**avier-**S**tokes, **E**xplicit / **I**mplicit, Finite Volume Solver  
 
-Jump to: [Browser / Platform Support](#browser--platform-support) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
+Jump to: [Discretization](#browser--platform-support) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
 
 ### Prerequisites
 You must have:
