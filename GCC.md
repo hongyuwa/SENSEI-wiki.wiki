@@ -1,5 +1,4 @@
-[[my internal link|GCC]]
-## GCC
+## [GCC]
 
 GCC version 4.7.4 or greater is required.
 More information and source code can be found at http://gcc.gnu.org/
