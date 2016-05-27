@@ -7,3 +7,4 @@ SENSEI
 - [[NCSU ARC]]
 - [[Setting up GVIM]]
 - [[Setting up Emacs]]
+- [[Cloning on Windows with TortoiseGit]]
