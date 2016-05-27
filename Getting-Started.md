@@ -1,6 +1,6 @@
 ## Setting up your .bashrc
 
-## Additions to your .bashrc file. 
+### Additions to your .bashrc file. 
 Since the AOE CFD lab computers default to a bash environment,
 we'll set up some environment variables and aliases in .bashrc.
 ( The . in front of the filename indicates it is a hidden file )
