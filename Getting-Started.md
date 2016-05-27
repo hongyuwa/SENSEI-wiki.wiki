@@ -11,19 +11,29 @@ For more information on using Git, see [Joe's Guide to Git]
 
 ### Additions to your .bashrc file. 
 Since the AOE CFD lab computers default to a bash environment,
-we'll set up some environment variables and aliases in the .bashrc file.
+we'll set up some environment variables and aliases in the .bashrc file:
 
 1. Open up a terminal and open .bashrc with a text editor.
+2. Prepend our custom built GCC (4.7.4) compiler collection and its libraries to our path:
 
-We need to prepend our custom built GCC (4.7.4) compiler collection and its libraries to our PATH as well our custom built Doxygen.  In addition, the location of the pFUnit directory must be known.
-
+```js
 source /aoe/bin/compilervars.sh intel64
-
 export PATH=/home/roycfd/Software/gcc/gcc.4.7.4/bin:$PATH
-
 export LD_LIBRARY_PATH=/home/roycfd/Software/gcc/gcc.4.7.4/lib64/:$LD_LIBRARY_PATH
+```
 
+3. Prepend our custom built Doxygen to our path:
+
+```js
 export PATH=/home/roycfd/Software/doxygen-1.8.3.1/bin:$PATH
+```
+
+
+.  In addition, the location of the pFUnit directory must be known.
+
+
+
+
 
 export PFUNIT=/home/roycfd/Software/pfunit;
 
