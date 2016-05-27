@@ -1,4 +1,4 @@
-### Setting up your [bashrc]
+## Setting up your .bashrc
 
 ### Setting up on [NCSU ARC]
 
