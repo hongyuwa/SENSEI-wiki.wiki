@@ -10,3 +10,4 @@ SENSEI
 - [[Cloning on Windows with TortoiseGit]]
 - [[Building SENSEI]]
 - [[Building SENSEI after Updates]]
+- [[Building Doxygen Documentation]]
