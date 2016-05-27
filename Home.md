@@ -31,16 +31,6 @@ Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using]
 - Viscous Fluxes:
     - Green-Gauss Gradients
 
-
-### Prerequisites
-You must have:
-* Git installed on your system
-* [[GCC|GCC]] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or [ifort] >= 14.0
-* A text editor, Vim, gVim, Emacs, etc...
-* [pFunit]
-
-For more information on using Git, see [Setting up Git]
-
 ### [Building SENSEI]
 
 ### [Building SENSEI after updates]
