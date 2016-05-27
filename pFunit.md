@@ -7,14 +7,15 @@ The software can be downloaded at the project page http://sourceforge.net/projec
 ## Installation
 Download the latest software from http://sourceforge.net/projects/pfunit/files/
 
-# Extract files: tar -xf pFUnit.tar.gz
-# Check F90_Vendor argument in GNUmakefile to makesure compiler is correctly specified. 
+- Extract files: tar -xf pFUnit.tar.gz
+- Check F90_Vendor argument in GNUmakefile to makesure compiler is correctly specified. 
+
 Example:
 SENSEI is compiled using gfortran; however, the default gfortran is the default gfortran installed on the given system. If you haven't set up your .bashrc file, then you'll have to do the following four steps:
-* Open GNUmakefile in your favorite text editor
-* Locate if statement specific to gfortran:  ifeq ($(F90_VENDOR),GFortran)
-* Modify F90 variable to point to correct gfortran executable: F90 ?={path}/gfortran
-* Save changes
+- Open GNUmakefile in your favorite text editor
+- Locate if statement specific to gfortran:  ifeq ($(F90_VENDOR),GFortran)
+- Modify F90 variable to point to correct gfortran executable: F90 ?={path}/gfortran
+- Save changes
 
 To compile and install:
 - Compile: make tests F90_VENDOR=GFortran
