@@ -4,4 +4,4 @@ SENSEI
 - [[GCC]]
 - [[pFunit]]
 - [[Bashrc]]
-- [[NCSU Arc]]
+- [[NCSU ARC]]
