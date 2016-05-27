@@ -1,3 +1,5 @@
+Jump to: [Prerequisites](#prerequisites) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
+
 ## Prerequisites
 - Git installed on your system
 - [[GCC|GCC]] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or [ifort] >= 14.0
