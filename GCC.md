@@ -26,12 +26,13 @@ wget http://www.multiprecision.org/mpc/download/mpc-0.8.1.tar.gz; tar -xvf mpc-0
 ### Build GCC
 It is recommended to build gcc in a separate directory. Attempts to build in the same directory as the source directory failed for unknown reasons. Multilib and shared libraries where disabled because gcc would not compile correctly without it. The following is the bash command to build gcc.
 
+```js
 ../gcc-4.7.4/configure \-\-prefix={install path} \-\-enable-checking=release \-\-with-cpu=generic \-\-enable-languages=fortran,c,c++ \-\-disable-multilib \-\-disable-shared
 
 make (or parallel using -j# where # is the number of processors)
 
 make install
-
+```
 
 ### Installation script
 Copy the following lines to a text file, edit the install path, and make executable using: chmod u+x filename
