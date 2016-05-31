@@ -6,4 +6,3 @@ SENSEI
 - [[Setting Up SENSEI]]
 - [[Developing SENSEI]]
 - [[TODO's]]
-- [[Indexing Documentation]]
