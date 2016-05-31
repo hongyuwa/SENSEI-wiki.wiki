@@ -1,7 +1,7 @@
 ### Jump to: 
 
 - [Prerequisites](#prerequisites)
-- [Setting up your .bashrc](#setting_up_your_.bashrc)
+- [Setting up your bashrc](#setting-up-your-bashrc)
 - [Using](#using) 
 - [Modifying](#modifying)
 
@@ -13,7 +13,7 @@
 
 For more information on using Git, see Joe's Guide to Git.
 
-## Setting up your .bashrc
+## Setting up your bashrc
 
 Since the AOE CFD lab computers default to a bash environment,
 we'll set up some environment variables and aliases in the .bashrc file:
