@@ -36,6 +36,7 @@ make install
 ### Installation script
 Copy the following lines to a text file, edit the install path, and make executable using: chmod u+x filename
 
+```js
 #!/bin/bash
 
 PREFIX={install path}
@@ -55,3 +56,4 @@ mkdir gcc-4.7.4-build; cd gcc-4.7.4-build
 make
 
 make install
+```
