@@ -6,6 +6,7 @@
 ## Contents
 
 [[About SENSEI|About SENSEI]]
+[[Getting Started|Getting Started]]
 
 
 ### [TODO's]
