@@ -1,7 +1,7 @@
 ### Jump to: 
 
 - [Prerequisites](#prerequisites)
-- [Installing](#installing) 
+- [Setting up you .bashrc](#setting up your .bashrc) 
 - [Using](#using) 
 - [Modifying](#modifying)
 
@@ -12,6 +12,7 @@
 - [pFunit]
 
 For more information on using Git, see Joe's Guide to Git.
+
 ## Setting up your .bashrc
 
 Since the AOE CFD lab computers default to a bash environment,
@@ -215,7 +216,3 @@ Sample .emacs file for Fortran editing:
 (add-to-list 'auto-mode-alist '("\\\\\\.F03\\\\\\'" . f90-mode))
 (add-to-list 'auto-mode-alist '("\\\\\\.F08\\\\\\'" . f90-mode))
 ```
-
-You could also use gedit or any other text editor you wish.
-Do note that the current version of gedit has a bug where tabs don't automatically get turned into spaces.
-
