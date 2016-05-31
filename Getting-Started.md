@@ -2,8 +2,8 @@
 
 - [Prerequisites](#prerequisites)
 - [Setting up your bashrc](#setting-up-your-bashrc)
-- [Using](#using) 
-- [Modifying](#modifying)
+- [Setting up on NCSU ARC](#setting-up-on-ncsu-arc) 
+- [Setting up your text editor](#setting-up-your-text-editor)
 
 ## Prerequisites
 - Git installed on your system
