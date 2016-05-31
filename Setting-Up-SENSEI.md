@@ -14,7 +14,7 @@ To clone SENSEI, open a terminal and run the following:
 git clone git@github.com:/cjroy/SENSEI.git
 ```
 
-This will create a directory called SENSEI within your <path-to-local-repository>.
+This will create a directory called SENSEI within your 'path-to-local-repository'.
 If you leave <path-to-local-repository> blank, Git will create the SENSEI directory in your current working directory.
 
 ## Cloning on Windows
