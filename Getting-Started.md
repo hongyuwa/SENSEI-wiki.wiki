@@ -1,7 +1,7 @@
 ### Jump to: 
 
 - [Prerequisites](#prerequisites)
-- [Setting up your .bashrc](Setting up your .bashrc)
+- [Setting up your .bashrc](#setting_up_your_.bashrc)
 - [Using](#using) 
 - [Modifying](#modifying)
 
