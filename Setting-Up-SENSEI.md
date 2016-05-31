@@ -1,4 +1,4 @@
-## Cloning SENSEI
+## Cloning on Linux
 
 SENSEI uses the Git distributed version control system ( DVCS ).
 With Subversion (SVN), you 'check out' a repository.
@@ -17,9 +17,7 @@ git clone git@github.com:/cjroy/SENSEI.git
 This will create a directory called SENSEI within your <path-to-local-repository>.
 If you leave <path-to-local-repository> blank, Git will create the SENSEI directory in your current working directory.
 
-[Cloning on Windows w/ TortoiseGit]
-
-## Cloning on Windows with TortoiseGit 
+## Cloning on Windows
 
 If you try to clone the repository using TortoiseGit for Windows, the default settings will screw up the line endings. To fix this, do the following:
 * From the start menu, go to Git, then select Git Bash
