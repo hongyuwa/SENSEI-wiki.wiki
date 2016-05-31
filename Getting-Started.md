@@ -109,7 +109,8 @@ If nothing happens when you run the script, make sure it is executable by runnin
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
 
-[Setting up gVim]
+## Setting up gVim
+If you want to use Vim or gVim, create a .vimrc file in your home directory. A sample is located in the resources folder and linked to here:  {link:.vimrc|worksite:/Scripts/.vimrc}
 
 [Setting up Emacs]
 
