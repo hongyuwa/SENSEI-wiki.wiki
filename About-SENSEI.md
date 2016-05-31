@@ -1,3 +1,8 @@
+## Contents
+
+- [Discretization](#discretization)
+- [Indexing Documentation](#indexing-documentation)
+
 ## Discretization
 - Grids:
     - 2D / 3D
