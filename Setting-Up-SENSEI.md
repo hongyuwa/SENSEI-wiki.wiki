@@ -3,7 +3,7 @@
 - [Cloning on Linux](#cloning-on-linux)
 - [Cloning on Windows](#cloning-on-windows)
 - [Building SENSEI](#building-sensei)
-- [Building SENSEI After Updates](#building-sensei-after-updates)
+- [Building SENSEI after updates](#building-sensei-after-updates)
 
 ## Cloning on Linux
 
