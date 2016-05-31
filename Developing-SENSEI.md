@@ -9,13 +9,15 @@ To prevent it from happening, put the following file in SENSEI/.git/hooks/
 
 https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753/Scripts/pre-commit
 
-- Everyone should read Seeley’s ‘How Not to Write Fortran in Any Language’: http://queue.acm.org/detail.cfm?id=1039535 
+- Everyone should read Seeley’s ‘How Not to Write Fortran in Any Language’: 
+    - http://queue.acm.org/detail.cfm?id=1039535 
 - NO TABS! Indent with spaces only as different editors view tabs as different number of spaces, i.e., what looks good on your computer may look terrible on another.
 - No trailing white space, it adds clutter to diffs! Vi & Emacs can be set up to remove it for you automatically.
 - Indent 2 spaces for readability.  It keeps lines from getting too long and yet still provides visual order.  You can set Vi and Emacs to automatically do this for you, see the examples on the wiki.
 - Use an 80 column line limit (for readability).  See http://www.emacswiki.org/emacs/EightyColumnRule
 - All code should be in modules except for included functions in the function library.  This way, all subroutines or functions in the module will have automatically defined interfaces.
-- Name all files with an '*.f90' extension to indicate free format files, see the last post of this thread: https://software.intel.com/en-us/forums/topic/328744 
+- Name all files with an '*.f90' extension to indicate free format files, see the last post of this thread: 
+    - https://software.intel.com/en-us/forums/topic/328744 
 - File names must match module/function names to make searching easier
 - Always use ‘intent’ attributes to help others understand the intended data flow
 - Use ‘use, only’ statements to aid in tracking data movement
