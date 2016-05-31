@@ -1,3 +1,14 @@
+## Coding Standard
+NB: If you push a commit that has lines longer than 80 characters or that have trailing whitespace, the commit will be rejected and you will have to rewrite your history to get your commits pushed.
+This is a huge pain.  Therefore, avoid having to do it by following the coding standard.
+
+* No tabs in C or Fortran code!
+* No trailing whitespace!
+* [80 column line limit in Fortran].
+* All code should be in modules except for included functions from the functions directory.
+* File names match module names.
+* Name all Fortran files with a .f90 file extension to indicate free format files.
+
 ## Monitoring CI Build
 
 SENSEI uses Jenkins ( a fork of Hudson ) as its Continuous Integration Server.
