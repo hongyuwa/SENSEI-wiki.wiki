@@ -1,5 +1,8 @@
 ## Contents
 
+- [Cloning on Linux](#cloning-on-linux)
+- [Cloning on Windows](#cloning-on-windows)
+
 ## Cloning on Linux
 
 SENSEI uses the Git distributed version control system ( DVCS ).
