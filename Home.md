@@ -7,6 +7,7 @@
 - [[About SENSEI|About SENSEI]]
 - [[Getting Started|Getting Started]]
 - [[Setting Up SENSEI|Setting Up SENSEI]]
+- [[SENSEI IO|SENSEI IO]]
 - [[Developing SENSEI|Developing SENSEI]]
 - [[Future Development|Future Development]]
 
