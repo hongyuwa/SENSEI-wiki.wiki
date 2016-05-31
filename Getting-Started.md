@@ -14,7 +14,6 @@
 For more information on using Git, see [Joe's Guide to Git]
 ## Setting up your .bashrc
 
-### Additions to your .bashrc file. 
 Since the AOE CFD lab computers default to a bash environment,
 we'll set up some environment variables and aliases in the .bashrc file:
 
@@ -39,7 +38,7 @@ export PFUNIT=/home/roycfd/Software/pfunit;
  - Run 'source .bashrc' to activate them
  - Run 'gcc --version' and make sure it says 4.7.4, otherwise you may have a typo.
 
-### Setting up on [NCSU ARC]
+## Setting up on [NCSU ARC]
 
 Once you've gotten an account on the ARC cluster, use their website to add the PGI compiler and any other software you need to your PATH.
 
