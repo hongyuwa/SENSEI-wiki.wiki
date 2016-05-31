@@ -9,7 +9,7 @@
 - Git installed on your system
 - [[GCC|GCC]] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or [ifort] >= 14.0
 - A text editor, Vim, gVim, Emacs, etc...
-- [pFunit]
+- [[pFunit|pFunit]]
 
 For more information on using Git, see Joe's Guide to Git.
 
