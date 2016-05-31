@@ -1,4 +1,4 @@
-## Contents: 
+## Contents
 
 - [Prerequisites](#prerequisites)
 - [Setting up your bashrc](#setting-up-your-bashrc)
