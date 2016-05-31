@@ -31,12 +31,6 @@ Jump to: [Discretization](#discretization) - [Installing](#installing) - [Using]
 - Viscous Fluxes:
     - Green-Gauss Gradients
 
-### [Building SENSEI]
-
-### [Building SENSEI after updates]
-
-### [Building Doxygen Documentation]
-
 ### [Monitoring CI Builds]
 
 ### [Adding Directories and Files to SENSEI]
