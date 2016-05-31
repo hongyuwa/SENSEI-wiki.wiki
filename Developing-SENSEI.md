@@ -1,3 +1,10 @@
+## Contents
+
+- [Coding Standard](#coding-standard)
+- [Monitoring CI Build](#monitoring-ci-build)
+- [Adding Directories and Files to SENSEI](#adding-directories-and-file-to-sensei) 
+- [Setting up your text editor](#setting-up-your-text-editor)
+
 ## Coding Standard
 
 - Everyone should read Seeley’s ‘How Not to Write Fortran in Any Language’: 
