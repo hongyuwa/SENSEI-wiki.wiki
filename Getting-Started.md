@@ -1,4 +1,6 @@
-On this Page: Jump to: [Prerequisites](#prerequisites) - [Installing](#installing) - [Using](#using) - [Modifying](#modifying)
+### Jump to: 
+
+[Installing](#installing) - [Using](#using) - [Modifying](#modifying)
 
 - [Prerequisites](#prerequisites)
 
