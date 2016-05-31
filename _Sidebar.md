@@ -2,7 +2,6 @@ SENSEI
 =======
 - [[Home]]
 - [[Getting Started]]
-- [[GCC]]
 - [[pFunit]]
 - [[Cloning on Windows with TortoiseGit]]
 - [[Building SENSEI]]
