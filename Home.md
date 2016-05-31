@@ -7,6 +7,7 @@
 
 - [[About SENSEI|About SENSEI]]
 - [[Getting Started|Getting Started]]
+- [[Setting up SENSEI|Setting up SENSEI]]
 
 
 ### [TODO's]
