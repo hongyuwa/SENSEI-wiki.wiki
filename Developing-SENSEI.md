@@ -1,21 +1,69 @@
 ## Coding Standard
-NB: If you push a commit that has lines longer than 80 characters or that have trailing whitespace, the commit will be rejected and you will have to rewrite your history to get your commits pushed.
-This is a huge pain.  Therefore, avoid having to do it by following the coding standard.
-
-h2 80 Column Line Limit 
-
-Don't commit lines longer than 80 characters... you will regret it.
-To prevent it from happening, put the following file in SENSEI/.git/hooks/
-
-https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753/Scripts/pre-commit
 
 - Everyone should read Seeley’s ‘How Not to Write Fortran in Any Language’: 
     - http://queue.acm.org/detail.cfm?id=1039535 
 - NO TABS! Indent with spaces only as different editors view tabs as different number of spaces, i.e., what looks good on your computer may look terrible on another.
 - No trailing white space, it adds clutter to diffs! Vi & Emacs can be set up to remove it for you automatically.
 - Indent 2 spaces for readability.  It keeps lines from getting too long and yet still provides visual order.  You can set Vi and Emacs to automatically do this for you, see the examples on the wiki.
-- Use an 80 column line limit (for readability).  See the following: 
-    - http://www.emacswiki.org/emacs/EightyColumnRule
+- Use an 80 column line limit (for readability).  
+    - See the following: http://www.emacswiki.org/emacs/EightyColumnRule
+    - NB: If you push a commit that has lines longer than 80 characters or that have trailing whitespace, the commit will be rejected and you will have to rewrite your history to get your commits pushed. This is a huge pain and you will regret it!
+    - To avoid committing files with lines over 80 characters, save the following code to a file named 'pre-commit' and put it in 'SENSEI/.git/hooks/':
+
+```js
+#!/bin/sh
+# Pre-commit hook for git which removes trailing whitespace, converts tabs to spaces, and enforces a max line length.
+#Based on https://gist.github.com/torsten/3706787
+
+if git-rev-parse --verify HEAD >/dev/null 2>&1 ; then
+    against=HEAD
+else
+# Initial commit: diff against an empty tree object
+    against=9e517e78330d20d2064fde149c4f0fdddf2fdf1d
+fi
+
+files_with_whitespace=`git diff-index --check --cached $against | # Find all changed files
+sed '/^[+-]/d' | # Remove lines which start with + or -
+sed -E 's/:[0-9]+:.*//' | # Remove end of lines which contains numbers, etc.
+sed '/Generated/d' | # Ignore generated files
+sed '/Libraries/d' | # Ignore libraries
+sed '/.\(f90|f95|f03|f08|F90|F95|F03|F08\)\$/!d' | # Process Fortran files
+uniq` # Remove duplicate files
+
+# Change field separator to newline so that for correctly iterates over lines
+IFS=$'\n'
+
+# Find files with trailing whitespace
+for FILE in $files_with_whitespace ; do
+    echo "Fixing whitespace in $FILE" >&2
+# Replace tabs with four spaces
+    sed -i "" $'s/\t/ /g' "$FILE"
+# Strip trailing whitespace
+    sed -i '' -E 's/[[:space:]]*$//' "$FILE"
+    git add "$FILE"
+done
+
+# Detect too long lines in all Fortran files:
+changed_source_files=`git diff-index --cached $against --numstat | cut -f3 | egrep '\.f90|.f95|.f03|.f08|.F90|.F95|.F03|.F08$'`
+
+if [[ -n "$changed_source_files" ]]; then
+    found_offenses=''
+
+    for file in $changed_source_files ; do
+	too_long=`git diff-index --cached -p $against -- "$file" | egrep '^\+.{81,}' | sed -E 's/^\+//'`
+	if [[ -n "$too_long" ]]; then
+	    found_offenses=YES
+	    printf "\n$file:\n%s\n" "$too_long" >&2
+	fi
+    done
+
+    if [[ -n $found_offenses ]]; then
+	echo -e "\nAborting commit because you added lines longer than 80 chars." >&2
+	exit 1
+    fi
+fi
+```
+
 - All code should be in modules except for included functions in the function library.  This way, all subroutines or functions in the module will have automatically defined interfaces.
 - Name all files with an '*.f90' extension to indicate free format files, see the last post of this thread: 
     - https://software.intel.com/en-us/forums/topic/328744 
