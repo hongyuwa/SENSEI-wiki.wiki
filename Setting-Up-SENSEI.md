@@ -95,3 +95,13 @@ Run ./bootstrap to update the missing stuff. NOTE: if you are using PUTTY from W
 Then move to the build directory (usually ./opt or ./debug) and execute './config.status' to reconfigure everything.
 
 After this completes, just run 'make' as you normally would.  If that doesn't work, try 'make clean' followed by 'make' or you may have to remove all the *.mod files since they may be stale.
+
+## Building Doxygen Documentation
+
+First, make sure you've added Doxygen 1.8.X to the PATH variable in your .bashrc file.
+
+- In the top level of your SENSEI repository, run <doxygen Doxyfile>.
+- cd into doxygen/latex and run <make>, followed by <pdflatex refman.tex>
+- Open refman.pdf to view the current source code reference.
+
+You can also go into the doxygen/html folder and open index.html to view a web version.
