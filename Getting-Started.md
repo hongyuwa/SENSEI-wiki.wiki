@@ -1,8 +1,9 @@
 ### Jump to: 
 
-[Installing](#installing) - [Using](#using) - [Modifying](#modifying)
-
 - [Prerequisites](#prerequisites)
+- [Installing](#installing) 
+- [Using](#using) 
+- [Modifying](#modifying)
 
 ## Prerequisites
 - Git installed on your system
