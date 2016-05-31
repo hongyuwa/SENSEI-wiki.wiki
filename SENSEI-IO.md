@@ -9,8 +9,8 @@ TODO: add description of other namelists
 
 
 ## Boundary Conditions
-The boundary conditions are found in <testcase>.bc
-A description of this file can be found here:
+The boundary conditions are found in `<testcase>.bc`
+A description of this file can be found here: [[sensei.bc]]
 
 # Output Files
 ## Restart File
