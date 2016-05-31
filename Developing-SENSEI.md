@@ -14,7 +14,8 @@ https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753
 - NO TABS! Indent with spaces only as different editors view tabs as different number of spaces, i.e., what looks good on your computer may look terrible on another.
 - No trailing white space, it adds clutter to diffs! Vi & Emacs can be set up to remove it for you automatically.
 - Indent 2 spaces for readability.  It keeps lines from getting too long and yet still provides visual order.  You can set Vi and Emacs to automatically do this for you, see the examples on the wiki.
-- Use an 80 column line limit (for readability).  See http://www.emacswiki.org/emacs/EightyColumnRule
+- Use an 80 column line limit (for readability).  See the following: 
+    - http://www.emacswiki.org/emacs/EightyColumnRule
 - All code should be in modules except for included functions in the function library.  This way, all subroutines or functions in the module will have automatically defined interfaces.
 - Name all files with an '*.f90' extension to indicate free format files, see the last post of this thread: 
     - https://software.intel.com/en-us/forums/topic/328744 
@@ -25,20 +26,28 @@ https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753
 - Avoid using the ‘save’ statement.  It can easily cause you to not be thread safe.
 - Use self documenting routine/variable names to avoid confusion and useless comments.  For example, it is fairly obvious that a routine named ‘compute_residual_norm’ computes a residual norm, and that if it contains a variable called ‘l2_norm’ there’s no need for a comment that ‘l2_norm is the l2 norm of the residual’
 - Use a space to separate keywords, i.e., ‘end do’ instead of ‘enddo’ as this is preferred in modern Fortran
-Use modern Fortran constructs such as ‘[   ]’ for array constructs instead of ‘(/   /)’ as this is preferred in modern Fortran
-- Use modern Fortran relational operators such as ‘<=’ rather than ‘.le.’ as this is preferred in modern Fortran and note that logicals require ‘.eqv.’ and ‘.neqv.’
-- Remember to push to and pull from the repository often, this keeps you from getting out of sync with everyone else.  Get into the habit of doing a ‘git pull’ every morning to catch up on what has happened.
+- Use modern Fortran constructs such as ‘[   ]’ for array constructs instead of ‘(/   /)’ as this is preferred in modern Fortran
+- Use modern Fortran relational operators such as ‘<=’ rather than ‘.le.’ as this is preferred in modern Fortran
+    - Note: logicals require ‘.eqv.’ and ‘.neqv.’
+- Remember to push to and pull from the repository often as this keeps you from getting out of sync with everyone else.  Get into the habit of doing a ‘git pull’ every morning to catch up on what has happened.
 - Use commit message that explain why you’re committing code, not simply stating that you are committing code.  Think about the difference between a message that says ‘to enable super-awesome feature by adding a new module’ and one that simply states ‘to add a file.’  Which one gives you more meaningful information at a glance?
-- Align like parts of code for readability & ease of debugging:
-Variable declarations, Variable assignment statements (“=” signs), multiple function/subroutine calls, etc.
-dont do this
+- Align like parts of code, such as Variable declarations, Variable assignment statements (“=” signs), multiple function/subroutine calls, etc., for readability & ease of debugging.
+Don't do this:
+
+```js
 var1 = func_call( arg1, arg2 )
 var23 = func_call( input1, input2 )
-Instead do this
+```
+
+Instead, do this:
+
+```js
 var1  = func_call( arg1,   arg2   )
 var23 = func_call( input1, input2 )
+```
+
 - Subroutine comment headers begin in Column 1
-Subroutine name/input/output declaration begin in Column 3
+- Subroutine name/input/output declaration begin in Column 3
 - Subroutine comment headers should have the following form, or at minimum the !==80 box to mark the beginning of a new subroutine
 - Use “continue” statements after variable declarations
 - For the ending of a subroutine/module/function give the subroutine/module/function name you are ending
