@@ -4,6 +4,7 @@
 - [Cloning on Windows](#cloning-on-windows)
 - [Building SENSEI](#building-sensei)
 - [Building SENSEI after updates](#building-sensei-after-updates)
+- [Building Doxygen Documentation](#building-doxygen-documentation)
 
 ## Cloning on Linux
 
@@ -100,8 +101,8 @@ After this completes, just run 'make' as you normally would.  If that doesn't wo
 
 First, make sure you've added Doxygen 1.8.X to the PATH variable in your .bashrc file.
 
-- In the top level of your SENSEI repository, run <doxygen Doxyfile>.
-- cd into doxygen/latex and run <make>, followed by <pdflatex refman.tex>
+- In the top level of your SENSEI repository, run 'doxygen Doxyfile'.
+- cd into doxygen/latex and run <make>, followed by 'pdflatex refman.tex'
 - Open refman.pdf to view the current source code reference.
 
 You can also go into the doxygen/html folder and open index.html to view a web version.
