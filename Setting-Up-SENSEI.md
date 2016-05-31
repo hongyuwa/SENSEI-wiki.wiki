@@ -2,6 +2,7 @@
 
 - [Cloning on Linux](#cloning-on-linux)
 - [Cloning on Windows](#cloning-on-windows)
+- [Building SENSEI](#building-sensei)
 
 ## Cloning on Linux
 
