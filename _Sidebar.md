@@ -1,7 +1,7 @@
 SENSEI
 =======
 - [[Home]]
-- [[About]]
+- [[About SENSEI]]
 - [[Getting Started]]
 - [[Setting Up SENSEI]]
 - [[Developing SENSEI]]
