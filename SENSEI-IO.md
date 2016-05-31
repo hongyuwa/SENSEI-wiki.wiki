@@ -2,7 +2,7 @@
 ## Namelists
 ### sensei.nml
 The main namelist for SENSEI.
-A description of its options can be found here:
+A description of its options can be found here: [[sensei.nml]]
 ### other namelists
 Some other capabilities of the code are controlled by other namelists.
 TODO: add description of other namelists
