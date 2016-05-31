@@ -2,7 +2,7 @@ SENSEI
 =======
 - [[Home]]
 - [[Getting Started]]
-- [[SENSEI Setup]]
+- [[Setting Up SENSEI]]
 - [[Building SENSEI]]
 - [[Building SENSEI after Updates]]
 - [[Building Doxygen Documentation]]
