@@ -105,14 +105,58 @@ rm pFUnit.tar.gz
 ```
 If nothing happens when you run the script, make sure it is executable by running 'chmod u+x setup_ncsu_arc.sh'.  Once the script is complete ( it will take a few minutes ), either log out and back in or run 'source ~/.bashrc' to load all the new settings.  You will then be able to build SENSEI.
 
-### Setting up your text editor
+## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
 
-## Setting up gVim
+### Setting up gVim
 If you want to use Vim or gVim, create a .vimrc file in your home directory. A sample is located in the resources folder and linked to here:  {link:.vimrc|worksite:/Scripts/.vimrc}
 
-[Setting up Emacs]
+### Setting up Emacs
+
+If you want to use Emacs, open a terminal in your home directory and create a .emacs file.
+
+Here is a sample .emacs file set up for Fortran editing:
+
+```js
+;Code formatting stuff
+;These indent settings cause Emacs to insert spaces instead of tabs
+
+;Tabs are bad!
+(setq f90-do-indent 2)
+(setq f90-continuation-indent 2)
+(setq f90-if-indent 2)
+(setq f90-type-indent 2)
+(setq f90-program-indent 2)
+(setq standard-indent 2)
+(setq fortran-do-indent 2)
+(setq fortran-if-indent 2)
+(setq next-line-add-newlines nil)
+
+;Emacs window behavior
+(setq inhibit-startup-screen t)
+(setq frame-title-format "%b")
+(setq make-backup-files nil)
+(setq line-number-mode t)
+(setq column-number-mode t)
+
+;Adjust the frame size to fit your screen
+;80 Column line limit and XX Row limit depends on screen height/font
+(set-frame-size (selected-frame) 80 61)
+
+;Trailing whitespace is bad, it clutters up commit diffs!
+(add-hook 'before-save-hook 'delete-trailing-whitespace)
+
+;Make Emacs understand that all the .fXX/.FXX extensions are f90
+(add-to-list 'auto-mode-alist '("\\\\\\.f90\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.f95\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.f03\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.f08\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.F90\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.F95\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.F03\\\\\\'" . f90-mode))
+(add-to-list 'auto-mode-alist '("\\\\\\.F08\\\\\\'" . f90-mode))
+```
 
 You could also use gedit or any other text editor you wish.
 Do note that the current version of gedit has a bug where tabs don't automatically get turned into spaces.
