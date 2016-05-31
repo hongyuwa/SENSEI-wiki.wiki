@@ -2,7 +2,7 @@
 
 - [Coding Standard](#coding-standard)
 - [Monitoring CI Build](#monitoring-ci-build)
-- [Adding Directories and Files to SENSEI](#adding-directories-and-file-to-sensei) 
+- [Adding Directories and Files to SENSEI](#adding-directories-and-files-to-sensei) 
 
 ## Coding Standard
 
