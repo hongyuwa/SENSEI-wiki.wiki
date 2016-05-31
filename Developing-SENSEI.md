@@ -9,6 +9,13 @@ This is a huge pain.  Therefore, avoid having to do it by following the coding s
 * File names match module names.
 * Name all Fortran files with a .f90 file extension to indicate free format files.
 
+h2 80 Column Line Limit 
+
+Don't commit lines longer than 80 characters... you will regret it.
+To prevent it from happening, put the following file in SENSEI/.git/hooks/
+
+https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753/Scripts/pre-commit
+
 ## Monitoring CI Build
 
 SENSEI uses Jenkins ( a fork of Hudson ) as its Continuous Integration Server.
