@@ -110,7 +110,9 @@ By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
 
 ### Setting up gVim
-If you want to use Vim or gVim, create a .vimrc file in your home directory. A sample is located in the resources folder and linked to here:  {link:.vimrc|worksite:/Scripts/.vimrc}
+If you want to use Vim or gVim, create a .vimrc file in your home directory. 
+
+Sample .vimrc file for Fortran editing:
 
 ```js
 " --- Shortcuts ------------------------------------------------------------- "
@@ -172,7 +174,7 @@ autocmd FileType fortran,c,cpp,java,php autocmd BufWritePre <buffer> :%s/\s\+$//
 
 If you want to use Emacs, open a terminal in your home directory and create a .emacs file.
 
-Here is a sample .emacs file set up for Fortran editing:
+Sample .emacs file for Fortran editing:
 
 ```js
 ;Code formatting stuff
