@@ -11,7 +11,7 @@
 - A text editor, Vim, gVim, Emacs, etc...
 - [pFunit]
 
-For more information on using Git, see [Joe's Guide to Git]
+For more information on using Git, see Joe's Guide to Git.
 ## Setting up your .bashrc
 
 Since the AOE CFD lab computers default to a bash environment,
@@ -38,11 +38,72 @@ export PFUNIT=/home/roycfd/Software/pfunit;
  - Run 'source .bashrc' to activate them
  - Run 'gcc --version' and make sure it says 4.7.4, otherwise you may have a typo.
 
-## Setting up on [NCSU ARC]
+## Setting up on NCSU ARC
 
 Once you've gotten an account on the ARC cluster, use their website to add the PGI compiler and any other software you need to your PATH.
 
-SENSEI requires newer versions of the autoconf and automake utilities than what is available on ARC.  Run this script: https://scholar.vt.edu/access/content/group/f9a9704d-b645-4bee-82c0-a5e4d1d6c753/Scripts/ncsu_arc_setup.sh to download, install, and add autoconf, automake, and pFUnit to your PATH.  If nothing happens when you run the script, make sure it is executable by running 'chmod u+x setup_ncsu_arc.sh'.  Once the script is complete ( it will take a few minutes ), either log out and back in or run 'source ~/.bashrc' to load all the new settings.  You will then be able to build SENSEI.
+SENSEI requires newer versions of the autoconf and automake utilities than what is available on ARC.  Run the following script to download, install, and add autoconf, automake, and pFUnit to your PATH:
+
+```js
+#!/bin/bash
+
+# This script will create a SOFTWARE_DIR folder in your home directory.
+# It will then download and install the new autoconf, automake, and pfunit.
+# When it is done running, just source your .bashrc again and you should be
+# good to go!
+
+#Set the following four vars
+SOFTWARE_DIR=Software_pre_reqs
+AUTOCONF_VER=2.69
+AUTOMAKE_VER=1.13.1
+F90_COMPILER=PGI
+
+# Return to home and create dirs to hold pre req software
+cd $HOME
+mkdir $SOFTWARE_DIR && cd $SOFTWARE_DIR
+mkdir autoconf automake pfunit
+
+# Setup autoconf first, add it to path, and source .bashrc
+cd autoconf
+wget http://ftp.gnu.org/gnu/autoconf/autoconf-$AUTOCONF_VER.tar.gz
+tar xzf autoconf-$AUTOCONF_VER.tar.gz
+cd autoconf-$AUTOCONF_VER
+
+./configure --prefix=`pwd`/.. && make && make install
+
+cd .. && echo -e "\nexport PATH=`pwd`/bin:\$PATH" >> $HOME/.bashrc
+
+rm autoconf-$AUTOCONF_VER.tar.gz
+
+source $HOME/.bashrc
+
+# Setup automake, add it to path, and source .bashrc
+cd ../automake
+wget http://ftp.gnu.org/gnu/automake/automake-$AUTOMAKE_VER.tar.gz
+tar xvf automake-$AUTOMAKE_VER.tar.gz
+cd automake-$AUTOMAKE_VER
+
+./configure --prefix=`pwd`/.. && make && make install
+
+cd .. && echo -e "export PATH=`pwd`/bin:\$PATH" >> $HOME/.bashrc
+
+rm automake-$AUTOMAKE_VER.tar.gz
+
+source $HOME/.bashrc
+
+# Now get pfunit and create the PFUNIT var that SENSEI expects
+cd ../pfunit && mkdir pfunit
+wget http://www.sourceforge.net/projects/pfunit/files/Source/pFUnit.tar.gz
+tar -C pfunit -xvf pFUnit.tar.gz
+cd pfunit
+
+make F90_VENDOR=$F90_COMPILER && make install INSTALL_DIR=`pwd`/..
+
+cd .. && echo -e "export PFUNIT=`pwd`" >> $HOME/.bashrc
+
+rm pFUnit.tar.gz
+```
+If nothing happens when you run the script, make sure it is executable by running 'chmod u+x setup_ncsu_arc.sh'.  Once the script is complete ( it will take a few minutes ), either log out and back in or run 'source ~/.bashrc' to load all the new settings.  You will then be able to build SENSEI.
 
 ### Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
