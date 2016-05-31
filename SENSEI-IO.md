@@ -1,0 +1,17 @@
+# Input Files
+## Namelists
+### sensei.nml
+The main namelist for SENSEI.
+A description of its options can be found here:
+### other namelists
+Some other capabilities of the code are controlled by other namelists.
+TODO: add description of other namelists
+
+
+## Boundary Conditions
+The boundary conditions are found in <testcase>.bc
+A description of this file can be found here:
+
+# Output Files
+## Restart File
+## Data Output Files
