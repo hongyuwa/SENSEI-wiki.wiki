@@ -118,15 +118,15 @@ Sample .vimrc file for Fortran editing:
 ```js
 " --- Shortcuts ------------------------------------------------------------- "
 
-" Use to edit this file while in Vim
+" Use to edit this file while in Vim "
 nnoremap <esc>ev :vsplit $VIMRC<cr><esc>
-" Use to apply changes to this file
+" Use to apply changes to this file "
 nnoremap <esc>sv :source $VIMRC<cr><esc>
-" Use to remove Windows EOL characters
+" Use to remove Windows EOL characters "
 nnoremap <esc>rm :%s/\r$<cr><esc>
 
-" Navigate Vim split windows more easily
-" (Use <Ctrl>+i,j,k,l)
+" Navigate Vim split windows more easily "
+" (Use <Ctrl>+i,j,k,l) "
 nmap <C-j> <C-W>h<C-W>=<esc>sv
 nmap <C-l> <C-W>l<C-W>=<esc>sv
 nmap <C-i> <C-W>k<C-W>=<esc>sv
@@ -137,22 +137,22 @@ nmap <C-k> <C-W>j<C-W>=<esc>sv
 let &winwidth = 80
 let &winheight = &lines * 7/10
 
-" Set file formatting
+" Set file formatting "
 filetype plugin indent on
 syntax on
 set autoread
 set autowriteall
 
-" Tab Settings
-"   Set globally here by uncommenting or
-"   copy to ~/.vim/after/ftplugin/fortran.vim
-"     and change 'set' to 'setlocal'
-"set shiftwidth=2
-"set tabstop=2
-"set softtabstop=2
-"set expandtab
+" Tab Settings "
+"   Set globally here by uncommenting or "
+"   copy to ~/.vim/after/ftplugin/fortran.vim "
+"     and change 'set' to 'set local' "
+"set shiftwidth=2 "
+"set tabstop=2 "
+"set softtabstop=2 "
+"set expand tab "
 
-" Default to free format Fortran
+" Default to free format Fortran "
 let fortran_free_source=1
 autocmd BufReadPre,BufNewFile *.f90 setfiletype fortran
 autocmd BufReadPre,BufNewFile *.F90 setfiletype fortran
@@ -163,10 +163,10 @@ autocmd BufReadPre,BufNewFile *.F03 setfiletype fortran
 autocmd BufReadPre,BufNewFile *.f08 setfiletype fortran
 autocmd BufReadPre,BufNewFile *.F08 setfiletype fortran
 
-"Highlight characters beyond 80 char limit
+"Highlight characters beyond 80 char limit"
 autocmd FileType fortran,c,cpp,java,php autocmd BufRead,BufNewFile <buffer> match ErrorMsg '\%>80v.\+'
 
-"Highlight/Remove trailing space
+"Highlight/Remove trailing space"
 autocmd FileType fortran,c,cpp,java,php autocmd BufRead,BufNewFile <buffer> 2match ErrorMsg '\s\+$'
 autocmd FileType fortran,c,cpp,java,php autocmd BufWritePre <buffer> :%s/\s\+$//e
 ```
