@@ -71,21 +71,22 @@ fi
 ```
 
 - All code should be in modules except for included functions in the function library.  This way, all subroutines or functions in the module will have automatically defined interfaces.
-- Name all files with an '*.f90' extension to indicate free format files, see the last post of this thread: 
-    - https://software.intel.com/en-us/forums/topic/328744 
+- Name all files with an `*.f90` extension to indicate free format files
+    - The only exception to this rule is if you need the preprocessor to run then they should be named `*.F90`
+    - See the last post of this thread: https://software.intel.com/en-us/forums/topic/328744 
 - File names must match module/function names to make searching easier
-- Always use ‘intent’ attributes to help others understand the intended data flow
-- Use ‘use, only’ statements to aid in tracking data movement
-- Declare ‘implicit none’ once per file.  Implicit variables are confusing, and declaring ‘implicit none’ in the module header covers all the contained routines to follow.
-- Avoid using the ‘save’ statement.  It can easily cause you to not be thread safe.
-- Use self documenting routine/variable names to avoid confusion and useless comments.  For example, it is fairly obvious that a routine named ‘compute_residual_norm’ computes a residual norm, and that if it contains a variable called ‘l2_norm’ there’s no need for a comment that ‘l2_norm is the l2 norm of the residual’
-- Use a space to separate keywords, i.e., ‘end do’ instead of ‘enddo’ as this is preferred in modern Fortran
-- Use modern Fortran constructs such as ‘[   ]’ for array constructs instead of ‘(/   /)’ as this is preferred in modern Fortran
-- Use modern Fortran relational operators such as ‘<=’ rather than ‘.le.’ as this is preferred in modern Fortran
-    - Note: logicals require ‘.eqv.’ and ‘.neqv.’
-- Remember to push to and pull from the repository often as this keeps you from getting out of sync with everyone else.  Get into the habit of doing a ‘git pull’ every morning to catch up on what has happened.
+- Always use `intent` attributes to help others understand the intended data flow
+- Use `use, only` statements to aid in tracking data movement
+- Declare `implicit none` once per file.  Implicit variables are confusing, and declaring `implicit none` in the module header covers all the contained routines to follow.
+- Avoid using the `save` statement.  It can easily cause you to not be thread safe.
+- Use self documenting routine/variable names to avoid confusion and useless comments.  For example, it is fairly obvious that a routine named `compute_residual_norm` computes a residual norm, and that if it contains a variable called `l2_norm` there’s no need for a comment that ‘l2_norm is the l2 norm of the residual’
+- Use a space to separate keywords, i.e., `end do` instead of `eddo` as this is preferred in modern Fortran
+- Use modern Fortran constructs such as `[   ]` for array constructs instead of `(/   /)` as this is preferred in modern Fortran
+- Use modern Fortran relational operators such as `<=` rather than `.le.` as this is preferred in modern Fortran
+    - Note: logicals require `.eqv.` and `.neqv.`
+- Remember to push to and pull from the repository often as this keeps you from getting out of sync with everyone else.  Get into the habit of doing a `git pull` every morning to catch up on what has happened.
 - Use commit message that explain why you’re committing code, not simply stating that you are committing code.  Think about the difference between a message that says ‘to enable super-awesome feature by adding a new module’ and one that simply states ‘to add a file.’  Which one gives you more meaningful information at a glance?
-- Align like parts of code, such as Variable declarations, Variable assignment statements (“=” signs), multiple function/subroutine calls, etc., for readability & ease of debugging.
+- Align like parts of code, such as variable declarations, variable assignment statements (“=” signs), multiple function/subroutine calls, etc., for readability & ease of debugging.
 Don't do this:
 
 ```js
@@ -103,7 +104,7 @@ var23 = func_call( input1, input2 )
 - Subroutine comment headers begin in Column 1
 - Subroutine name/input/output declaration begin in Column 3
 - Subroutine comment headers should have the following form, or at minimum the !==80 box to mark the beginning of a new subroutine
-- Use “continue” statements after variable declarations
+- Use `continue` statements after variable declarations
 - For the ending of a subroutine/module/function give the subroutine/module/function name you are ending
 
 ```js
