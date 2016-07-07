@@ -12,6 +12,10 @@ TODO: add description of other namelists
 The boundary conditions are found in `<testcase>.bc`
 A description of this file can be found here: [[sensei.bc]]
 
+## MMS Input file
+The mms inputs are found in a file `<mms_config_file>`, typically `mms.config`.
+A description of this file can be found here: [[mms.config]]
+
 # Output Files
 ## Restart File
 ## Data Output Files
