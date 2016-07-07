@@ -143,7 +143,34 @@ As long as these tasks complete succesfully, it runs the unit tests.
 In the future, further tests will be added, such as order of accuracy tests and regression tests.
 
 ## Adding Directories and Files to SENSEI
+### New CMake System
+The CMake system makes it much easier to add files and folders with the use of macros.
 
+The crux of the CMake system are `CMakeLists.txt` and there should be one in each directory.
+The main one appears in the top level of the SENSEI directory.
+This sets up the settings and macros used for the rest of the build.
+It also creates the targets (executables) for the build project.
+Then it kicks off the build process by saying what directories it need to go into with the `add_subdirectory( <dir> )` command.
+Then each subdirectory also needs a `CMakeLists.txt` file.
+In these subdirectory files there are 3 main commands/macros that will be used:
+* `add_subdirectory( <dir> )`: descend into a child folder
+* `add_libsources( <filelist> )`: macro that adds files into the sensei library, can also be a list of files (most common)
+* `add_exesources( <exename> <filelist> )`: macro that adds files as a source for the given executable (not very common)
+
+The order of the files is unimportant as long as all of the files needed are listed, as CMake will read the files and determine which files depend on which and compile them in order.
+It is also important that if a folder contains subfolders but no files itself it must still issue the command `add_libsources()` to pass this list on to its parent folder.
+
+If you have added additional unit tests you can add them to their respective `CMakeLists.txt` with the macro `add_test_sources( <testname> <filelist> )`.
+This adds the list of files to the list of files to be preprocessed into a test with the given name.
+Then you can add the test target to make the test executable with the command `add_test_target( <testname> unit ${<testname>_sources} )`
+
+Now you can rebuild your code with only the make command in your build dir because it will rerun cmake for you.  Make sure that you commit the new and modified `CMakeLists.txt` files so that other people can build your new stuff.
+
+The macros are located in `/path/to/SENSEI/cmake/macros` if you are interested but these should not need to be modified.
+
+Take a look through the source code to figure out how to do this if you get confused but it is much easier than autotools.
+
+### Old Automake System
 Since SENSEI uses Autotools to build, you need to be familiar with the configure.ac file and Makefile.am files.
 
 The configure.ac file is at the top level of the SENSEI directory and tells Autotools what directories exist that contain a Makefile.am file.  Take a look at SENSEI's configure.ac file to see how this works.
