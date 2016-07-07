@@ -2,6 +2,7 @@
 
 - [Coding Standard](#coding-standard)
 - [Monitoring CI Build](#monitoring-ci-build)
+- [Adding Unit Tests to SENSEI](#adding-unit-tests-to-sensei)
 - [Adding Directories and Files to SENSEI](#adding-directories-and-files-to-sensei) 
 
 ## Coding Standard
@@ -141,6 +142,10 @@ roycfd.
 As long as these tasks complete succesfully, it runs the unit tests.
 
 In the future, further tests will be added, such as order of accuracy tests and regression tests.
+
+## Adding Unit Tests to SENSEI
+TODO: write this section
+
 
 ## Adding Directories and Files to SENSEI
 ### New CMake System
