@@ -1,0 +1,35 @@
+An example mms.config file is given in `/path/to/SENSEI/src/mms/`.
+This file can contain the settings for multiple different manufactured solutions (MS) and even several different versions (instances) of the same MS.
+Each MS is a section and then there can be as many sections as desired (one for each type of MS).
+Each section will have the following format.
+
+# Header (2 lines)
+The first line of the header is the name of the BC.
+The allowable names are given below.
+The second line is 3 integers: number of MS instances (nMS), number of equations (neq), number of inputs per equation (ninputs).
+The second two numbers must match the number expected by each type of MS (given below).
+Then there will be nMS blocks in the rest of the section.
+
+# Blocks
+The first line of the block is mms_number to choose which instance of the MS you want.
+Then the following neq lines will be lists of inputs for each of the equations.
+And each line should have ninputs entries for the real(dp) inputs for the MS.
+The contents of these lines are given below.
+
+# MS Types
+## Analytic Solutions
+
+### Simple Sinusoidal
+### Crossterm Sinusoidal
+### External
+Not sure what this one is for???
+
+
+## Flowlike Solutions
+
+### Supersonic Vortex Flow
+### Expansion Fan
+### Shock
+### Wedge
+### Potential Cylinder
+### Mapped Airfoil
