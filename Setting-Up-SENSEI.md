@@ -63,6 +63,7 @@ Another option that you may or may not have to set, depending on the defaults fo
 The final option that you may want to set is whether or not you want to have unit testing compiled.
 This should be compiled with the debug build so give some extra testing capability (check array bounds, etc).
 Testing can be enabled with `-DPFUNIT=/path/to/pfunit` (this must be the precompiled install directory for pfunit version >= 3.2.7).
+If you are compiling with pFUnit make sure to use mpifort to compile.
 There are a lot more options that you can set but that is up to you to figure out if you want them.
 Once these are set you should not have to set them again since they are saved in `CMakeCache.txt` and you can just run `cmake ../` again if you want (but you shouldn't have to since make will do this if necessary).
 
