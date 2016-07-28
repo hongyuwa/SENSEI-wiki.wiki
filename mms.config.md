@@ -15,6 +15,7 @@ The first line of the block is mms_number to choose which instance of the MS you
 Then the following neq lines will be lists of inputs for each of the equations.
 And each line should have ninputs entries for the real(dp) inputs for the MS.
 The contents of these lines are given below.
+All angles are input in degrees.
 
 # MS Types
 ## Analytic Solutions
@@ -32,4 +33,6 @@ Not sure what this one is for???
 ### Shock
 ### Wedge
 ### Potential Cylinder
+    rhoinf  pinf  vinf  alpha
+    Default Values: From sensei.nml flow init variables
 ### Mapped Airfoil
