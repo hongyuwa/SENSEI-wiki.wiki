@@ -36,3 +36,6 @@ Not sure what this one is for???
     rhoinf  pinf  vinf  alpha
     Default Values: From sensei.nml flow init variables
 ### Mapped Airfoil
+    rhoinf  pinf  vinf  alpha  mux  muy  te_angle
+    Default Values: From sensei.nml flow init variables
+                    mu = (-.01, 0.0) te_angle = 0.1 rad
