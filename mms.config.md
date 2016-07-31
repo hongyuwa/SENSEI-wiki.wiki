@@ -29,12 +29,16 @@ Not sure what this one is for???
 ## Flowlike Solutions
 
 ### Supersonic Vortex Flow
+    radius_inner  rho  p  mach (on inner surface)
+    Default Values: 2.0  1.0  12780.0  2.0
+
 ### Expansion Fan
 ### Shock
 ### Wedge
 ### Potential Cylinder
     rhoinf  pinf  vinf  alpha
     Default Values: From sensei.nml flow init variables
+
 ### Mapped Airfoil
     rhoinf  pinf  vinf  alpha  mux  muy  te_angle
     Default Values: From sensei.nml flow init variables
