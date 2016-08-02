@@ -29,17 +29,24 @@ Not sure what this one is for???
 ## Flowlike Solutions
 
 ### Supersonic Vortex Flow
-    radius_inner  rho  p  mach (on inner surface)
+    Name: svf
+    Inputs: radius  rho  p  mach (on inner surface)
     Default Values: 2.0  1.0  12780.0  2.0
 
 ### Expansion Fan
+    Name: euler2d_expansionfan
+    Inputs: p T M (inflow) turn angle
+    Default Values: 101325.0  273.16  1.2  12.0
+
 ### Shock
 ### Wedge
 ### Potential Cylinder
-    rhoinf  pinf  vinf  alpha
+    Name: cylinder
+    Inputs: rhoinf  pinf  vinf  alpha
     Default Values: From sensei.nml flow init variables
 
 ### Mapped Airfoil
-    rhoinf  pinf  vinf  alpha  mux  muy  te_angle
+    Name: joukowsky or karman-trefftz
+    Inputs: rhoinf  pinf  vinf  alpha  mux  muy  te_angle
     Default Values: From sensei.nml flow init variables
                     mu = (-.01, 0.0) te_angle = 0.1 rad
