@@ -35,10 +35,14 @@ Not sure what this one is for???
 
 ### Expansion Fan
     Name: euler2d_expansionfan
-    Inputs: p T M (inflow) turn angle
+    Inputs: p  T  M (inflow) turn angle
     Default Values: 101325.0  273.16  1.2  12.0
 
 ### Shock
+    name: euler2d_shock
+    Inputs: p  T  M (inflow) turn angle
+    Default Values: 100000.0 300.0 2.0 10.0
+
 ### Wedge
 ### Potential Cylinder
     Name: cylinder
