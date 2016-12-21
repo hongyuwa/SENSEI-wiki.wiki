@@ -78,24 +78,24 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		Pressure
 
-## Interior [-1,-11]
+## Interior [0,-10]
 
-* -1 = interior
-
-		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
-
-* -11 = same block [depreciated]
+* -1 = interblock
 
 		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
 
-## Mms [-2]
+* -2 = periodic
 
-* -2 = mms
+		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
+
+* -3 = pressure jump
+
+		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block# pressure_jump
+`pressure_jump` is positive when pressure increases in the same direction as the outward facing normal and negative otherwise.
+
+
+## Mms [-20]
+
+* -20 = mms
 
 		No additional inputs
-
-## Periodic [-3]
-
-* -3 = periodic
-
-		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
