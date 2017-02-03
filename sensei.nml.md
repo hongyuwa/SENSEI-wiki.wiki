@@ -33,7 +33,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 		Description: Governing equations being solved.
 		Data Type: string
 		Default Value: 'euler'
-		Possible Values: 'euler' ???
+		Possible Values: 'euler'      - inviscid Euler equations
+                                 'laminar_ns' - laminar Navier-Stokes equations
 
 *	iterations
 
