@@ -201,7 +201,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 		
 *	first_order
 
-		Description: Number of tterations to run first order accurate.
+		Description: Number of iterations to run first order accurate.
 		Data Type: integer
 		Default Value: -1
 		Special Values: -1 - start higher order
@@ -297,7 +297,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 		Description: Number of Runge-Kutta  steps for explicit scheme
 		Data Type: integer
 		Default Value: 4
-		Special Values: usuall 1,2, or 4
+		Special Values: usually 1,2, or 4
 
 *	cfl
 
