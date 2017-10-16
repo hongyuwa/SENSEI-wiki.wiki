@@ -58,8 +58,15 @@ In this step you will want to set all the options that you want.
 The first option to set is `-DCMAKE_BUILD_TYPE`, which chooses the type of build that will be performed.
 There are currently two options `Release` and `Debug`.
 Setting this option will enable the correct respective flags for gfortran (TODO: enable flags for other compilers).
-If you want to enable more flags you can set them with the `-DCMAKE_Fortran_FLAGS_DEBUG` or `-DCMAKE_Fortran_FLAGS_RELEASE`.
+If you want to enable profiling you can add -DPROFILE=ON (default is OFF).
+If you want to enable more flags you can set them with the `-DCMAKE_Fortran_FLAGS_DEBUG` or `-DCMAKE_Fortran_FLAGS_RELEASE` (not sure this still works... might be `-DUSER_DEBUG_FLAGS` and `-DUSER_RELEASE_FLAGS`).
 Another option that you may or may not have to set, depending on the defaults for cmake, is `-DCMAKE_Fortran_COMPILER=gfortran` (assuming you have set your path correctly so gfortran points to a version >= 5.2.0).
+
+Currently CMake does not search library paths for LAPACK used so those have to be set by hand.
+This is done by building LAPACK in a folder (or using the version on roycfd).
+This folder needs to contain `liblapack.a` and `librefblas.a`, these should be created by doing a default build of LAPACK.
+Then tell CMake about this folder by specifying `-DLAPACK=/path/to/LAPACK`.
+
 The final option that you may want to set is whether or not you want to have unit testing compiled.
 This should be compiled with the debug build so give some extra testing capability (check array bounds, etc).
 Testing can be enabled with `-DPFUNIT=/path/to/pfunit` (this must be the precompiled install directory for pfunit version >= 3.2.7).
