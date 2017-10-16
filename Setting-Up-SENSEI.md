@@ -87,7 +87,7 @@ Below is an example of a full debug build:
 cd /path/to/SENSEI
 mkdir debug
 cd debug
-cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_Fortran_COMPILER=gfortran -DPFUNIT=$PFUNIT ../
+cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_Fortran_COMPILER=gfortran -DLAPACK=/path/to/LAPACK -DPFUNIT=$PFUNIT ../
 make -j16
 ```
 
