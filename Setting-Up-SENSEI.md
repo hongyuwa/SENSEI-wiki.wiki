@@ -77,7 +77,8 @@ Once these are set you should not have to set them again since they are saved in
 The setup step will create the Makefiles necessary to build SENSEI.
 SENSEI can then be built by running `make`.
 Note: cmake will enable the use of parallel compilation with dependency checks so you can perform a parallel build with `make -jN` where N is the number of threads you want to use.
-If you have made changes to the files (including CMakeLists.txt) you can recompile with make.
+If you have made changes to the files (including CMakeLists.txt) you should `make clean` and then recompile with `make`.
+It is especially important to `make clean` before you do anything else if you have moved a file or removed a file (otherwise the .o and .mod files will still be there to find but build will fail on linking).
 If necessary then the `make` command will re-run `cmake` for you and regenerate the makefiles.
 `make` will put libraries in a lib folder inside the build directory and will put the executables in a bin folder inside the build directory.
 
