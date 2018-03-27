@@ -35,7 +35,7 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		No additional inputs
 
-* 202 = noslip wall
+* 202 = adiabatic wall
 
 		No additional inputs
 
@@ -47,12 +47,9 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 ## Farfield [400-499]
 
-* 401 = farfield1
+* 401 = farfield
 
 		Mach  Pressure  Temperature  Alpha  Beta
-
-* 402 = farfield2 (not implemented)
-
 
 ## Inflow [500-599]
 
@@ -64,9 +61,9 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		Velocity  Density  Alpha  Beta
 
-* 503 = pressure inflow [this one needs checking?]
+* 503 = pressure inflow
 
-		P0  T0  Alpha  Beta
+		Total_Pressure  Total_Temperature  Alpha Beta
 
 ## Outflow [600-699]
 
@@ -80,22 +77,21 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 ## Interior [0,-10]
 
-* -1 = interblock
+* -1 = connected
 
 		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
 
-* -2 = periodic
+* -2 = pressure jump [not working currently]
 
-		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
+		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end]  block#  pressure_jump
 
-* -3 = pressure jump
-
-		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block# pressure_jump
 `pressure_jump` is positive when pressure increases in the same direction as the outward facing normal and negative otherwise.
 
+There are different numbering used internally for the interior BCs but these should not be input in the BC file.
 
-## Mms [-20]
 
-* -20 = mms
+## Mms [-200]
+
+* -200 = mms
 
 		No additional inputs
