@@ -51,6 +51,10 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		Mach  Pressure  Temperature  Alpha  Beta
 
+* 402 = farfield1
+
+		Mach  Reynolds #  Temperature  Alpha  Beta
+
 ## Inflow [500-599]
 
 * 501 = supersonic inflow
