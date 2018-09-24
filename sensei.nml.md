@@ -24,7 +24,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Possible Values: 'euler'      - inviscid Euler equations
                      'laminar_ns' - laminar Navier-Stokes equations
                      'rans'       - turbulent Reynolds-Averaged Navier-Stokes
-                                    equations (will read [[turb.nml]])
+                                    equations (will read turb.nml)
     ```
 * `is_axisymmetric`
     ```
