@@ -5,6 +5,7 @@ The main namelist for SENSEI.
 A description of its options can be found here: [[sensei.nml]]
 ### other namelists
 Some other capabilities of the code are controlled by other namelists.
+The turbulence models are controlled by [[sensei_turb.nml]]
 TODO: add description of other namelists
 
 
