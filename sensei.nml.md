@@ -9,83 +9,84 @@ If applicable also give a list of possible values, other special values, or gene
 TODO: make a script and format namelist.F90 so that this list is automatically generated.
 
 # project
-* job_name
+* `job_name`
+    ```
+    Description: Name of the current job. Same name as the grid and BC file (<job_name>.grd, <job_name..bc).
+    Data Type: string
+    Default Value: 'sensei'
+    ```
 
-        Description: Name of the current job. Same name as the grid and BC file (<job_name>.grd, <job_name..bc).
-        Data Type: string
-        Default Value: 'sensei'
-
-* flow_eqn
-
-        Description: Governing equations being solved.
-        Data Type: string
-        Default Value: 'euler'
-        Possible Values: 'euler'      - inviscid Euler equations
-                         'laminar_ns' - laminar Navier-Stokes equations
-                         'rans'       - turbulent Reynolds-Averaged Navier-Stokes equations
-
-* is_axisymmetric
-
-        Description: Should the 2D grid be treated as axisymmetric?
-        Data Type: boolean
-        Default Value: false
-
-* desired_primal_order
-
-        Description: What order scheme is desired?
-        Data Type: Integer
-        Default Value: 1
-        Possible Values: >= 1 (<=2 for MUSCL)
-
-* verbose_level
-
-        Description: What level of warnings do you want?
-        Data Type: Integer
-        Default Value: 0
-        Special Values: 0 - Only see always warning
-                        1 - Only see always and sometimes warning
-                        2 - See all warnings
-
-* primal_restart
-
-        Description: Are you starting from a previous run (starts from <job_name>.rst) or not?
-        Data Type: boolean
-        Default Value: false
-
-* restart_save_freq
-
-        Description: How often do you want to output a restart file (<job_name>_[ab].rst)?
-        Data Type: integer
-        Default Value: -1
-        Special Values: -1 - only save at the final iteration
-
-* residual_print_freq
-
-        Description: Sets how often to print the residual to screen and file.
-        Data Type: integer
-        Default Value: 1
-
-* soln_save_freq
-
-        Description: Sets how often to write the solution to a file.
-        Data Type: integer
-        Default Value: -1
-        Special Value: -1 - only save the final solution
-
-* system_out_freq
-
-        Description: Sets how often to write the linear system to a file.
-        Data Type: integer
-        Default Value: -1
-        Special Value: -1 - only save the final linear system
-
-* force_out_freq
-
-        Description: Sets how often to write the forces to a file.
-        Data Type: integer
-        Default Value: -1
-        Special Value: -1 - only save the final force
-
+* `flow_eqn`
+    ```
+    Description: Governing equations being solved.
+    Data Type: string
+    Default Value: 'euler'
+    Possible Values: 'euler'      - inviscid Euler equations
+                     'laminar_ns' - laminar Navier-Stokes equations
+                     'rans'       - turbulent Reynolds-Averaged Navier-Stokes equations
+    ```
+* `is_axisymmetric`
+    ```
+    Description: Should the 2D grid be treated as axisymmetric?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `desired_primal_order`
+    ```
+    Description: What order scheme is desired?
+    Data Type: Integer
+    Default Value: 1
+    Possible Values: >= 1 (<=2 for MUSCL)
+    ```
+* `verbose_level`
+    ```
+    Description: What level of warnings do you want?
+    Data Type: Integer
+    Default Value: 0
+    Special Values: 0 - Only see always warning
+                    1 - Only see always and sometimes warning
+                    2 - See all warnings
+    ```
+* `primal_restart`
+    ```
+    Description: Are you starting from a previous run (starts from <job_name>.rst) or not?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `restart_save_freq`
+    ```
+    Description: How often do you want to output a restart file (<job_name>_[ab].rst)?
+    Data Type: integer
+    Default Value: -1
+    Special Values: -1 - only save at the final iteration
+    ```
+* `residual_print_freq`
+    ```
+    Description: Sets how often to print the residual to screen and file.
+    Data Type: integer
+    Default Value: 1
+    ```
+* `soln_save_freq`
+    ```
+    Description: Sets how often to write the solution to a file.
+    Data Type: integer
+    Default Value: -1
+    Special Value: -1 - only save the final solution
+    ```
+* `system_out_freq`
+    ```
+    Description: Sets how often to write the linear system to a file.
+    Data Type: integer
+    Default Value: -1
+    Special Value: -1 - only save the final linear system
+    ```
+* `force_out_freq`
+    ```
+    Description: Sets how often to write the forces to a file.
+    Data Type: integer
+    Default Value: -1
+    Special Value: -1 - only save the final force
+    ```
 # grid
 *	mg_levels [currently not working]
 
