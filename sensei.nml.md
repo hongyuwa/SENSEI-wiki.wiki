@@ -11,7 +11,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 # project
 * `job_name`
     ```
-    Description: Name of the current job. Same name as the grid and BC file (<job_name>.grd, <job_name..bc).
+    Description: Name of the current job. Same name as the grid and BC file
+                 (<job_name>.grd, <job_name..bc).
     Data Type: string
     Default Value: 'sensei'
     ```
@@ -22,7 +23,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 'euler'
     Possible Values: 'euler'      - inviscid Euler equations
                      'laminar_ns' - laminar Navier-Stokes equations
-                     'rans'       - turbulent Reynolds-Averaged Navier-Stokes equations
+                     'rans'       - turbulent Reynolds-Averaged Navier-Stokes
+                                    equations (will read [[turb.nml]])
     ```
 * `is_axisymmetric`
     ```
@@ -48,13 +50,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `primal_restart`
     ```
-    Description: Are you starting from a previous run (starts from <job_name>.rst) or not?
+    Description: Are you starting from a previous run
+                 (starts from <job_name>.rst) or not?
     Data Type: boolean
     Default Value: false
     ```
 * `restart_save_freq`
     ```
-    Description: How often do you want to output a restart file (<job_name>_[ab].rst)?
+    Description: How often do you want to output a restart file
+                 (<job_name>_[ab].rst)?
     Data Type: integer
     Default Value: -1
     Special Values: -1 - only save at the final iteration
@@ -196,9 +200,11 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'ausm'
                      'ausm+'
     ```
-* `muscl` [is this variable neccessary or just add another option 'none' to higher_order_scheme]
+* `muscl` [is this variable neccessary or just add another option 'none' to
+           higher_order_scheme]
     ```
-    Description: Use MUSCL (true) or first order (false) when higher_order_scheme = 'muscl'.
+    Description: Use MUSCL (true) or first order (false) when
+                 higher_order_scheme = 'muscl'.
     Data Type: boolean
     Default Value: true
     ```
@@ -266,13 +272,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `first_order_lhs`
     ```
-    Description: Should implicit LHS be first order (for stability) or second order.
+    Description: Should implicit LHS be first order (for stability) or second
+                 order.
     Data Type: boolean
     Default Value: true
     ```
 * `jacobian`
     ```
-    Description: Type of LHS jacobian to be used (can be different than RHS for stability).
+    Description: Type of LHS jacobian to be used (can be different than RHS for
+                 stability).
     Data Type: string
     Default Value: 'vanleer'
     Possible Values: 'vanleer'
@@ -335,32 +343,41 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Initial CFL number for solve.
     Data Type: real, dimension(2)
     Default Value: 2*(-.5)
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first corresponds to first-order iterations, the second to second-order iterations.
+    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
+          corresponds to first-order iterations, the second to second-order
+          iterations.
     ```
 * `cfl_max`
     ```
     Description: Maximum CFL number for solve.
     Data Type: real, dimension(2)
     Default Value: 2*(-.5)
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first corresponds to first-order iterations, the second to second-order iterations.
+    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
+          corresponds to first-order iterations, the second to second-order
+          iterations.
     ```
 * `ramp_start`
     ```
     Description: Initial iteration to begin CFL ramping.
     Data Type: integer, dimension(2)
     Default Value: 2*0
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first corresponds to first-order iterations, the second to second-order iterations.
+    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
+          corresponds to first-order iterations, the second to second-order
+          iterations.
     ```
 * `ramp_end`
     ```
     Description: Final iteration to end CFL ramping.
     Data Type: integer, dimension(2)
     Default Value: 2*0
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first corresponds to first-order iterations, the second to second-order iterations.
+    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
+          corresponds to first-order iterations, the second to second-order
+          iterations.
     ```
 * `global_dt`
     ```
-    Description: Do you want to perform global (true) or local (false) time-stepping?
+    Description: Do you want to perform global (true) or local (false)
+                 time-stepping?
     Data Type: boolean
     Default Value: false
     ```
@@ -411,7 +428,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `turb_init`
     ```
-    Description: Initial condition for up to 4 turbulence variables in up to 11 different zones.
+    Description: Initial condition for up to 4 turbulence variables in up to 11
+                 different zones.
     Data Type: real, dimension(4,11)
     Default Value: 4*0
     ```
@@ -473,7 +491,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 2
     Possible Values: [1,???]
     ```
-* `grid_order` [not sure if this is actually implemented for anything other than 1]
+* `grid_order` [not sure if this is actually implemented for anything other
+                than 1]
     ```
     Description: Order to represent geometry.
     Data Type: integer
@@ -484,7 +503,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 # tecplot_io
 * `primitive`
     ```
-    Description: Do you want to output primitive (true) or conserved (false) variables?
+    Description: Do you want to output primitive (true) or conserved (false)
+                 variables?
     Data Type: boolean
     Default Value: true
     ```
