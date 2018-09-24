@@ -1,4 +1,5 @@
-The default namelist should be in the repository as sensei.nml. If this is not the case complain to the person who last committed.
+You can create a default namelist by running SENSEI in a folder with an empty (or incorrect) sensei.nml file.
+When SENSEI finds errors in the namelist file it will produce an error and print out the default namelist (in `sensei.nml.updated`).
 
 This wiki page explains what each entry means and other useful information about the namelist.
 If you notice any omissions or discrepancies please fix or ask the person who changed the namelist to fix.
@@ -92,38 +93,6 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 
 # grid
-* `mg_levels` [currently not working]
-    ```
-    Description: Number of multigrid levels.
-    Data Type: integer
-    Default Value: 1
-    Possible Values: >=1
-    ```
-* `sequence_levels` [currently not working]
-    ```
-    Description: Number of levels for grid sequencing.
-    Data Type: integer
-    Default Value: 1
-    Possible Values: >=1
-    ```
-* `fine_grid_restart`
-    ```
-    Description: ???
-    Data Type: boolean
-    Default Value: false
-    ```
-* `fine_grid_restart_solve`
-    ```
-    Description: ???
-    Data Type: boolean
-    Default Value: false
-    ```
-* `n_ghost_cells`
-    ```
-    Description: Number of ghost cells in each direction.
-    Data Type: integer, dimension(3)
-    Default Value: 3*3
-    ```
 * `rst_input_fmt`
     ```
     Description: Format for inputting restart file.
@@ -140,6 +109,50 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Possible Values: 'ascii' - human readable
                      'sdf'   - binary format
     ```
+# reference
+* `dimensional`
+    ```
+    Description: Do you want to run dimesnional (true) or non-dimensional (false)
+    Data Type: boolean
+    Default Value: false
+    ```
+* `l_ref`
+    ```
+    Description: Dimensional reference length
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `l_ref_grid`
+    ```
+    Description: Reference length in non-dimensional grid units
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `rho_ref`
+    ```
+    Description: Reference density used for non-dimensionalization
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `a_ref`
+    ```
+    Description: Reference speed of sound used for non-dimensionalization
+                 (does not need to correspond to t_ref)
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `t_ref`
+    ```
+    Description: Reference temperature used for non-dimensionalization
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `vmag_ref`
+    ```
+    Description: Reference velocity magnitude used for computing coefficients
+    Data Type: real
+    Default Value: 1.0
+    ```
 
 # fluid
 * `gamma`
@@ -154,6 +167,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: real
     Default Value: 0.72
     ```
+* `pr_t`
+    ```
+    Description: The turbulent Prandtl number.
+    Data Type: real
+    Default Value: 0.9
+    ```
 * `mol_weight`
     ```
     Description: Molucular weight in kg/kmol.
@@ -161,7 +180,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 28.97
     Special Values: 28.97  - air
                     31.999 - oxygen
-                                28.013 - nitrogen
+                    28.013 - nitrogen
     ```
 * `mu`
     ```
@@ -185,8 +204,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: string
     Default Value: 'muscl'
     Possible Values: 'muscl'
-                     'kexact'
-                     'dseno'
+                     'kexact' (Currently disabled)
+                     'dseno'  (Currently disabled)
     ```
 * `flux_scheme`
     ```
@@ -200,24 +219,16 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'ausm'
                      'ausm+'
     ```
-* `muscl` [is this variable neccessary or just add another option 'none' to
-           higher_order_scheme]
-    ```
-    Description: Use MUSCL (true) or first order (false) when
-                 higher_order_scheme = 'muscl'.
-    Data Type: boolean
-    Default Value: true
-    ```
 * `kappa`
     ```
     Description: Kappa variable for muscl extrapolation.
     Data Type: real
-    Default Value: -1
+    Default Value: 1/3
     Special Values: -1  - Fully up-winded
                     0   - up-wind biased
                     1/3 - 3rd order upwind biased
                     1/2 - Leonard's QUICK
-        1   - central
+                    1   - central
     ```
 * `flux_lim`
     ```
@@ -232,7 +243,6 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'superbee'
                      'michalak'
                      'first_order'
-    
     ```
 * `first_order`
     ```
@@ -243,39 +253,80 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `freeze_lim`
     ```
-    Description: Number of iterations at which to freeze the limiters.
+    Description: Iteration number at which to freeze the limiters.
     Data Type: integer
     Default Value: -1
     Special Values: -1 (never freeze limiters)
     ```
-* `order`
-    ```
-    Description: Order to be used in the kexact or dseno schemes.
-    Data Type: integer
-    Default Value: 1
-    Possible Values: ???
-    ```
 
-# lhs
-* `solver_type`
+# iterative_solver
+* `which_iterative_solver`
     ```
-    Description: Type of implicit solver to use.
+    Description: Type of implicit iterative solver to use.
     Data Type: string
-    Default Value: 'bicgstab'
+    Default Value: 'gmres'
     Possible Values: 'gmres'
-                     'cg'
-                     'cgnr'
-                     'cgne'
-                     'bicg'
-                     'cgs'
-                     'bicgstab'
+                     'bicgstab' (disabled)
+                     'cg'       (disabled)
+                     'cgnr'     (disabled)
+                     'cgne'     (disabled)
+                     'bicg'     (disabled)
+                     'cgs'      (disabled)
     ```
-* `first_order_lhs`
+* `restart`
     ```
-    Description: Should implicit LHS be first order (for stability) or second
-                 order.
-    Data Type: boolean
-    Default Value: true
+    Description: Number of restarts in the Krylov subspace method.
+    Data Type: integer
+    Default Value: 50
+    ```
+* `n_iterations`
+    ```
+    Description: Maximum number of iterations for the linear solver.
+    Data Type: integer
+    Default Value: 100
+    ```
+* `itsol_absolute_tolerance`
+    ```
+    Description: Absolute tolerance for the linear solver
+    Data Type: real
+    Default Value: 1e-10
+    ```
+* `itsol_relative_tolerance`
+    ```
+    Description: Relative tolerance for the linear solver
+    Data Type: real
+    Default Value: 1e-6
+    ```
+* `preconditioner`
+    ```
+    Description: Relative tolerance for the linear solver
+    Data Type: string
+    Default Value: 'none'
+    Possible Values: 'none'
+                     'ilu0'
+                     'iluk'
+                     'ilutp'
+    ```
+* `precond_side`
+    ```
+    Description: Side to apply the preconditioning to
+    Data Type: string
+    Default Value: 'none'
+    Possible Values: 'left'
+                     'right'
+                     'split'
+    ```
+* `ilu_lfil`
+    ```
+    Description: ????
+    Data Type: real
+    Default Value: 40
+    ```
+* `ilu_droptol`
+    ```
+    Description: ????
+    Data Type: real
+    Default Value: 1.0E-4
     ```
 * `jacobian`
     ```
@@ -291,45 +342,46 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'ausm+'
     Note: vanleer and steger-warming appear to be the most stable.
     ```
-* `krylov_size`
-    ```
-    Description: Size of the Krylov subspace
-    Data Type: integer
-    Default Value: 15
-    ```
-* `n_restarts`
-    ```
-    Description: Number of restarts in the Krylov subspace method.
-    Data Type: integer
-    Default Value: 5
-    ```
-* `n_iterations`
-    ```
-    Description: Maximum number of iterations for the linear solver.
-    Data Type: integer
-    Default Value: 100
-    ```
-* `relative_tolerance`
-    ```
-    Description: Relative tolerance for the linear solver
-    Data Type: real
-    Default Value: 1e-6
-    ```
-* `absolute_tolerance`
-    ```
-    Description: Absolute tolerance for the linear solver
-    Data Type: real
-    Default Value: 1e-10
-    ```
 
-# time_stepping
-* `solver`
+# time_integration
+* `time_integrator`
     ```
     Description: Solver type.
     Data Type: string
     Default Value: 'explicit'
     Possible Values: 'explicit'
                      'implicit'
+    ```
+* `time_accurate_sim`
+    ```
+    Description: Is this a time accurate simulation?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `n_nonlinear_iterations`
+    ```
+    Description: Number of iterations to perform
+    Data Type: integer
+    Default Value: 1
+    ```
+* `convergence_tolerance`
+    ```
+    Description: Tolerance for iterative residual convergence
+    Data Type: real
+    Default Value: 1e-10
+    ```
+* `ramp_order`
+    ```
+    Description: Do you want to ramp up to desired_order?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `ramp_order_tolerance`
+    ```
+    Description: If ramp_order then what residual level to ramp order?
+    Data Type: real
+    Default Value: 0.1
+    Special Value: Typically 1.0E-4
     ```
 * `rk_steps`
     ```
@@ -338,48 +390,71 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 4
     Special Values: usually 1,2, or 4
     ```
-* `cfl`
+* `cfl_init`
     ```
     Description: Initial CFL number for solve.
-    Data Type: real, dimension(2)
-    Default Value: 2*(-.5)
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
-          corresponds to first-order iterations, the second to second-order
-          iterations.
+    Data Type: real
+    Default Value: 1.0
     ```
 * `cfl_max`
     ```
-    Description: Maximum CFL number for solve.
-    Data Type: real, dimension(2)
-    Default Value: 2*(-.5)
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
-          corresponds to first-order iterations, the second to second-order
-          iterations.
+    Description: Maximum CFL number for solve (this may not be used?).
+    Data Type: real
+    Default Value: 1000000.0
     ```
-* `ramp_start`
+* `start_cfl_advance_iter`
     ```
-    Description: Initial iteration to begin CFL ramping.
-    Data Type: integer, dimension(2)
-    Default Value: 2*0
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
-          corresponds to first-order iterations, the second to second-order
-          iterations.
+    Description: Iteration number to CFL start advancement scheme.
+    Data Type: integer
+    Default Value: 2
     ```
-* `ramp_end`
+* `cfl_advance_scheme`
+    ```
+    Description: Which method to advance the CFL number.
+    Data Type: string
+    Default Value: 'constant'
+    Possible Values: 'constant'
+                     'ramp'
+                     'SER'
+                     'EXPur'
+                     'RDM'
+                     'mRDM'
+    ```
+* `ramp_end_iter`
     ```
     Description: Final iteration to end CFL ramping.
-    Data Type: integer, dimension(2)
-    Default Value: 2*0
-    Note: cfl, cfl_max, ramp_sart, and ramp_end all have 2 values. The first
-          corresponds to first-order iterations, the second to second-order
-          iterations.
+    Data Type: integer
+    Default Value: 1
     ```
-* `global_dt`
+* `ramp_end_cfl`
     ```
-    Description: Do you want to perform global (true) or local (false)
-                 time-stepping?
-    Data Type: boolean
-    Default Value: false
+    Description: Value of CFL to ramp to.
+    Data Type: real
+    Default Value: 1.0
+    ```
+* `expur_omega_min`
+    ```
+    Description: Constant for CFL advancement scheme.
+    Data Type: real
+    Default Value: 1.0E-2
+    ```
+* `expur_beta`
+    ```
+    Description: Constant for CFL advancement scheme.
+    Data Type: real
+    Default Value: 1.05
+    ```
+* `expur_kappa`
+    ```
+    Description: Constant for CFL advancement scheme.
+    Data Type: real
+    Default Value: 0.1
+    ```
+* `rdm_beta`
+    ```
+    Description: Constant for CFL advancement scheme.
+    Data Type: real
+    Default Value: 2.0
     ```
 * `prescribed_dt`
     ```
@@ -393,61 +468,76 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: real
     Default Value: 0.001
     ```
-* `tolerance`
+* `global_dt`
     ```
-    Description: Tolerance for iterative residual convergence
+    Description: Do you want to perform global (true) or local (false)
+                 time-stepping?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `convergence_tolerance`
+    ```
+    Description: Residual level to stop checking solution physicality
     Data Type: real
-    Default Value: 1e-9
-    Special Values: Typically 1e-12
+    Default Value: 1.0e-6
+    ```
+* `reject_local_update`
+    ```
+    Description: ????
+    Data Type: boolean
+    Default Value: false
     ```
 
 # flow_init
-* `rho_init`
+* `use_mach_init`
     ```
-    Description: Initial condition for density in up to 11 different zones.
-    Data Type: real, dimension(11)
-    Default Value: 1.225
+    Description: Use mach_init (true) or vmag_init (false)
+    Data Type: boolean
+    Default Value: true
     ```
-* `vel_init`
+* `mach_init`
     ```
-    Description: Initial condition for velocity in up to 11 different zones.
-    Data Type: real, dimension(3,11)
-    Default Value: [300, 0, 0]
+    Description: Initial condition for Mach number
+    Data Type: real
+    Default Value: 1.0
     ```
-* `temp_init` [not sure if this is used]
+* `vmag_init`
     ```
-    Description: Initial condition for temperature in up to 11 different zones.
-    Data Type: real, dimension(11)
-    Default Value: 300
+    Description: Initial condition for velocity magnitude number
+    Data Type: real
+    Default Value: 100.0
     ```
 * `p_init`
     ```
-    Description: Initial condition for pressure in up to 11 different zones.
+    Description: Initial condition for pressure
     Data Type: real, dimension(11)
-    Default Value: 101325
+    Default Value: 101325.0
     ```
-* `turb_init`
+* `t_init`
     ```
-    Description: Initial condition for up to 4 turbulence variables in up to 11
-                 different zones.
-    Data Type: real, dimension(4,11)
-    Default Value: 4*0
+    Description: Initial condition for temperature
+    Data Type: real
+    Default Value: 300
+    ```
+* `alpha_init`
+    ```
+    Description: Angle of attack for initial condition
+    Data Type: real
+    Default Value: 0.0
+    ```
+* `beta_init`
+    ```
+    Description: Side-slip angle for initial condition
+    Data Type: real
+    Default Value: 0.0
     ```
 
 # bc
 * `bc_order`
     ```
-    Description: Accuracy for the boundary conditions.
+    Description: Order of accuracy for the boundary conditions.
     Data Type: integer
     Default Value: 2
-    ```
-* `apply_bc_at`
-    ```
-    Description: Where to apply the boundary conditions.
-    Data Type: string
-    Default Value: 'ghost'
-    Possible Values: 'ghost'
-                     'face'
     ```
 
 # exact
@@ -464,69 +554,85 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 'none'
     Possible Values: ???
     ```
+* `initialize_exact`
+    ```
+    Description: Do you want to initialize your solution to the exact solution?
+    Data Type: boolean
+    Default Value: false
+    ```
 * `mms_number`
     ```
     Description: MMS case to use.
     Data Type: int
     Default Value: -1
-    Possible Values: -1 - not an MMS case
-                                 ???
+    Possible Values: -1 - use default values
     ```
 * `mms_config_file`
     ```
-    Description: MMS namelist file.
+    Description: MMS input file to read different cases.
     Data Type: string
     Default Value: 'mms.config'
     ```
 * `flux_source`
     ```
-    Description: ???
+    Description: Use the weak (true) or strong (formulation) to calculate the source term
     Data Type: boolean
     Default Value: true
     ```
-* `quadorder`
-    ```
-    Description: Order of quadrature to evaluate exact solution.
-    Data Type: integer
-    Default Value: 2
-    Possible Values: [1,???]
-    ```
-* `grid_order` [not sure if this is actually implemented for anything other
-                than 1]
+* `grid_qorder` [not sure if this is actually implemented for anything other
+                 than 1]
     ```
     Description: Order to represent geometry.
     Data Type: integer
     Default Value: 1
     Possible Values: [1,???]
     ```
+* `expfan_origin`
+    ```
+    Description: Corner location for the expansion fan case
+    Data Type: real, dimension(2)
+    Default Value: 2*-0.4
+    ```
+* `shock_origin`
+    ```
+    Description: Corner location for the shock case
+    Data Type: real, dimension(2)
+    Default Value: 2*0.0
+    ```
 
 # tecplot_io
-* `primitive`
+* `prim_print`
     ```
     Description: Do you want to output primitive (true) or conserved (false)
                  variables?
     Data Type: boolean
     Default Value: true
     ```
-* `source_terms`
+* `source_print`
     ```
     Description: Do you want to output source terms?
     Data Type: boolean
     Default Value: false
     ```
-* `residuals`
+* `resid_print`
     ```
     Description: Do you want to output residuals?
     Data Type: boolean
     Default Value: false
     ```
-* `limiters`
+* `lim_print`
     ```
-    Description: Do you want to ouput limiter values?
+    Description: Do you want to output limiter values?
     Data Type: boolean
     Default Value: false
     ```
-* `include_ghost_cells`
+* `turb`
+    ```
+    Description: Do you want to output turbulence values?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `print_ghost_cells`
     ```
     Description: DO you want to include ghost cells in output?
     Data Type: boolean
@@ -611,17 +717,23 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: true
     ```
 # parallel
+* `nonoptimal_decomp`
+    ```
+    Description: ???
+    Data Type: boolean
+    Default Value: false
+    ```
 * `omp_nodes`
     ```
     Description: Number of OpenMP nodes to use.
     Data Type: integer
     Default Value: 1
     ```
-* `mpi_nodes`
+* `ratio_gc`
     ```
-    Description: Number of MPI nodes to use.
-    Data Type: integer
-    Default Value: 1
+    Description: ???
+    Data Type: real
+    Default Value: 4.0
     ```
 
 # adjoint_setup
@@ -642,3 +754,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Max number of iterations for adjoint solve.
     Data Type: integer
     Default Value: 1000
+
+# quadrature
+* `quad_order`
+* `quad_rule`
+* `gauss_quad_polynomail`
+
+# reconstruction
+* `stencil_type`
+* `reconstruct_order`
+* `ls_factor`
+* `constraint_factor`
+* `scale_reconstruct_lhs`
