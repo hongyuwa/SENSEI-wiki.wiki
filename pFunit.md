@@ -1,3 +1,7 @@
+Note: This page is out of date and refers to the old versions of pFUnit.
+The latest versions of pFUnit do not work this way and TODO this page will need to be updated.
+In the meantime you can look in the `SENSEI/test/unittest` folder for examples of the unit tests and how to add them to the build system.
+
 ## Info 
 
 pFunit is unit testing software required for testing of various functions and subroutines. More details can be found here http://opensource.gsfc.nasa.gov/projects/FUNIT/index.php#software. 
