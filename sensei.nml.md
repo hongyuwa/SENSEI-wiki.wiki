@@ -575,7 +575,8 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `flux_source`
     ```
-    Description: Use the weak (true) or strong (formulation) to calculate the source term
+    Description: Use the weak (true) or strong (formulation) to calculate the
+                 source term
     Data Type: boolean
     Default Value: true
     ```
@@ -757,12 +758,55 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 
 # quadrature
 * `quad_order`
+    ```
+    Description: Order of polynomial to integrate exactly
+    Data Type: integer
+    Default Value: 1
+    ```
 * `quad_rule`
-* `gauss_quad_polynomail`
+    ```
+    Description: Quadrature rule to use
+    Data Type: string
+    Default Value: 'gauss'
+    Possible Values: 'gauss'
+    ```
+* `gauss_quad_polynomial`
+    ```
+    Description: Basis function to use for definition of quadrature
+    Data Type: string
+    Default Value: 'legendre'
+    Possible Values: 'legendre'
+    ```
 
 # reconstruction
 * `stencil_type`
+    ```
+    Description: Which type of stencil to use
+    Data Type: string
+    Default Value: 'kexact'
+    Possible Values: 'kexact'
+    ```
 * `reconstruct_order`
+    ```
+    Description: Order of polynomial to use
+    Data Type: integer
+    Default Value: 1
+    ```
 * `ls_factor`
+    ```
+    Description: ???
+    Data Type: real
+    Default Value: 1.0
+    ```
 * `constraint_factor`
+    ```
+    Description: Factor to apply to constraint rows
+    Data Type: real
+    Default Value: 1000.0
+    ```
 * `scale_reconstruct_lhs`
+    ```
+    Description: ???
+    Data Type: boolean
+    Default Value: false
+    ```
