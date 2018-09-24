@@ -3,7 +3,6 @@
 - [Cloning on Linux](#cloning-on-linux)
 - [Cloning on Windows](#cloning-on-windows)
 - [Building SENSEI](#building-sensei)
-- [Building SENSEI after updates](#building-sensei-after-updates)
 
 ## Obtaining the source code
 
