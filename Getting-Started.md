@@ -7,9 +7,10 @@
 
 ## Prerequisites
 - Git installed on your system
-- [[GCC|GCC]] >= 4.7.4, 4.8.3, 4.9.0 ( previous versions may have ICE's ) or ifort >= 14.0
+- [[GCC|GCC]] >= 6.2.0 (maybe can be relaxed)
 - A text editor, Vim, gVim, Emacs, etc...
-- [[pFunit|pFunit]]
+- LAPACK
+- [[pFunit|pFunit]] (if doing testing)
 
 For more information on using Git, see Joe's Guide to Git.
 
@@ -19,17 +20,21 @@ Since the AOE CFD lab computers default to a bash environment,
 we'll set up some environment variables and aliases in the .bashrc file:
 
 - Open up a terminal and open .bashrc with a text editor.
-- Prepend our custom built GCC (4.7.4) compiler collection and its libraries to our path:
+- Prepend our custom built GCC (6.4.0) compiler collection and its libraries to our path:
 
 ```js
-source /aoe/bin/compilervars.sh intel64
-export PATH=/home/roycfd/Software/gcc/gcc.4.7.4/bin:$PATH
-export LD_LIBRARY_PATH=/home/roycfd/Software/gcc/gcc.4.7.4/lib64/:$LD_LIBRARY_PATH
+export PATH=/home/roycfd/Software/gcc/gcc-6.4.0/bin:$PATH
+export LD_LIBRARY_PATH=/home/roycfd/Software/gcc/gcc-6.4.0/lib64/:$LD_LIBRARY_PATH
 ```
-- Prepend our custom built Doxygen to our path:
+- Prepend our custom built Doxygen to our path [This no longer works]:
 
 ```js
 export PATH=/home/roycfd/Software/doxygen-1.8.3.1/bin:$PATH
+```
+- Add LAPACK to your library path
+
+```js
+export LD_LIBRARY_PATH=/home/roycfd/Software/lapack/lapack-3.7.0:$LD_LIBRARY_PATH
 ```
 - In addition, the location of the pFUnit directory must be known:
 
@@ -37,9 +42,11 @@ export PATH=/home/roycfd/Software/doxygen-1.8.3.1/bin:$PATH
 export PFUNIT=/home/roycfd/Software/pfunit;
 ```
  - Run 'source .bashrc' to activate them
- - Run 'gcc --version' and make sure it says 4.7.4, otherwise you may have a typo.
+ - Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
 
 ## Setting up on NCSU ARC
+
+Note: This is old information and out of date
 
 Once you've gotten an account on the ARC cluster, use their website to add the PGI compiler and any other software you need to your PATH.
 
