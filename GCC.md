@@ -1,3 +1,5 @@
+Note: this is old information and needs to be updated!
+
 ## GCC
 
 GCC version 4.7.4 or greater is required.
