@@ -20,6 +20,13 @@ A description of this file can be found here: [[sensei.bc]]
 The mms inputs are found in a file `<mms_config_file>`, typically `mms.config`.
 A description of this file can be found here: [[mms.config]]
 
+# Interaction Files
+There are several files that may be used to interact with SENSEI while it is running
+
+* `freeze_limiter.dat`
+* `cfl.dat`
+* `stop.dat`
+
 # Output Files
 SENSEI creates several output files. Some of these files are created every time SENSEI is run, others are only output if certain routines are run or certain options are set.
 
