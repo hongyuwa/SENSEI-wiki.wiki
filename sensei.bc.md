@@ -1,23 +1,26 @@
-Example BC files are in the test cases and I think they are related to gridgen boundary condition files???
+Example BC files are in the test cases and they are loosely related to gridgen boundary condition files.
 
 # Header Portion (2 lines)
-The first line is a gridgen label (not currently used)
-The second line is the number of blocks (this must match the number of blocks in the grid)
+1. The first line is a gridgen label (not currently used).
+[For the multi-mesh branch: 1=single-mesh, 2=multi-mesh].
+2. The second line is the number of blocks (this must match the number of blocks in the grid).
 
-Then each block will have a section for its BCs this section will be repeated for each block in order
+Then each block will have a section for its BCs this section will be repeated for each block in order.
 
 # Block Section
-The first line is the number of nodes in each direction (for 2D there are 2 numbers)
-The second line is label (not currently used)
-The third line is the number of boundary conditions (nBC) specified for this block
+1. The first line is the number of nodes in each direction (for 2D there are 2 numbers).
+2. The second line is label (not currently used).
+[For the multimesh_turb branch: 'mean'=mean_flow, 'turb'=turb_flow].
+[For the multimesh branch: list of integers, first number is the number of equations solved on this mesh, then a list of the equations solved on the mesh].
+3. The third line is the number of boundary conditions (nBC) specified for this block.
 
-Then the next nBC lines specify the boundary conditions
+Then the next nBC lines specify the boundary conditions.
 
 
 # BC Line
 Each BC line starts with 2*dimension numbers, which are the start and end indices for the nodes that the BC applies to.
-For example for a 3D case the first 6 numbers are xi_start  xi_end  eta_start  eta_end  zeta_start  zeta_end
-If only 2D then there would only be the first 4 terms.
+For example for a 3D case the first 6 numbers are ```xi_start  xi_end  eta_start  eta_end  zeta_start  zeta_end```
+If 2D then there would only be the first 4 terms.
 
 After these entries there is the BC number which corresponds to the BC type.
 Then depending on the BC type there may be additional numbers that correspond to the parameters of each BC described below.
@@ -85,13 +88,15 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
 
+This boundary condition only works when boundary is physically touching (like c- or o-grids or multi-block). Does not work for periodic BCs [not yet implemented]. The order of the start and end indices does not matter and they should all be positive (unlike gridgen's BC). The code will check all of the corners and match them up appropriately.
+
 * -2 = pressure jump [not working currently]
 
 		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end]  block#  pressure_jump
 
 `pressure_jump` is positive when pressure increases in the same direction as the outward facing normal and negative otherwise.
 
-There are different numbering used internally for the interior BCs but these should not be input in the BC file.
+There are different numbering used inside the code for the interior BCs but these should not be input in the BC file.
 
 
 ## Mms [-200]
