@@ -10,7 +10,7 @@ Then each block will have a section for its BCs this section will be repeated fo
 # Block Section
 1. The first line is the number of nodes in each direction (for 2D there are 2 numbers).
 2. The second line is label (not currently used).
-[For the multimesh_turb branch: 'mean'=mean_flow, 'turb'=turb_flow].
+[For the multimesh_turb branch: 'mean'=mean_flow, 'turb'=turb_flow, can use both if you want (use at your own risk)].
 [For the multimesh branch: list of integers, first number is the number of equations solved on this mesh, then a list of the equations solved on the mesh].
 3. The third line is the number of boundary conditions (nBC) specified for this block.
 
