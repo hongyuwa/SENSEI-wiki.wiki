@@ -2,7 +2,7 @@ Example BC files are in the test cases and they are loosely related to gridgen b
 
 # Header Portion (2 lines)
 1. The first line is a gridgen label (not currently used).
-[For the multi-mesh branch: 1=standard mesh system, 2=multi-mesh system].
+    - [For the multi-mesh branch: 1=standard mesh system, 2=multi-mesh system].
 2. The second line is the number of blocks (this must match the number of blocks in the grid).
 
 Then each block will have a section for its BCs this section will be repeated for each block in order.
@@ -10,8 +10,8 @@ Then each block will have a section for its BCs this section will be repeated fo
 # Block Section
 1. The first line is the number of nodes in each direction (for 2D there are 2 numbers).
 2. The second line is label (not currently used).
-[For the multimesh_turb branch: 'mean'=mean_flow, 'turb'=turb_flow, can use both if you want (use at your own risk)].
-[For the multimesh branch: list of integers, first number is the number of equations solved on this mesh, then a list of the equations solved on the mesh].
+    - [For the multimesh_turb branch: 'mean'=mean_flow, 'turb'=turb_flow, can use both if you want (use at your own risk)].
+    - [For the multimesh branch: list of integers, first number is the number of equations solved on this mesh, then a list of the equations solved on the mesh].
 3. The third line is the number of boundary conditions (nBC) specified for this block.
 
 Then the next nBC lines specify the boundary conditions.
