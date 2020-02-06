@@ -8,7 +8,7 @@ This namelist will only be read if the flow equation is set to RANS.
     Default Value: 'none'
     Possible Values: 'none'
                      'sa'
-                     'komega' (disabled)
+                     'komega'
     ```
 * `turb_flux_scheme`
     ```
@@ -19,11 +19,11 @@ This namelist will only be read if the flow equation is set to RANS.
                      'roe'
                      'roe_pike'
     ```
-* `turb_init`
+* `turb_dimensional_inputs`
     ```
-    Description: Initial values of the turbulence variables.
-    Data Type: real, dimension(4)
-    Default Value: 4*0.0
+    Description: Are you using the dimensional(true) inputs or non-dimenional(F) inputs?
+    Data Type: boolean
+    Default Value: F
     ```
 
 # sa (only read if 'sa')
@@ -31,7 +31,7 @@ This namelist will only be read if the flow equation is set to RANS.
     ```
     Description: Inflow (freestream) value of working variable.
     Data Type: real
-    Default Value: 0.0
+    Default Value: 3.0
     ```
 
 # k_omega (only read if 'k-omega')
@@ -39,13 +39,19 @@ This namelist will only be read if the flow equation is set to RANS.
     ```
     Description: Inflow (freestream) value of turbulent kinetic energy.
     Data Type: real
-    Default Value: 0.0
+    Default Value: 9.0E-9
     ```
 * `omega_inflow`
     ```
     Description: Inflow (freestream) value of omega.
     Data Type: real
-    Default Value: 0.0
+    Default Value: 1.0E-6
+    ```
+* `use_vorticity_production`
+    ```
+    Description: Set it to true, then you are using the SST-V model, otherwise SST
+    Data Type: boolean
+    Default Value: F
     ```
 
 # turb_output
