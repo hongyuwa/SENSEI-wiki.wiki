@@ -15,7 +15,6 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Name of the current job. Same name as the grid and BC file
                  (<job_name>.grd, <job_name..bc).
     Data Type: string
-    Default Value: 'sensei'
     ```
 * `flow_eqn`
     ```
