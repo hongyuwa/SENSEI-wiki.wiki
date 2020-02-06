@@ -15,6 +15,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Name of the current job. Same name as the grid and BC file
                  (<job_name>.grd, <job_name..bc).
     Data Type: string
+    Default Value: 'sensei'
     ```
 * `flow_eqn`
     ```
@@ -51,14 +52,29 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 * `primal_restart`
     ```
     Description: Are you starting from a previous run
-                 (starts from <job_name>.rst) or not?
+                 (starts from <job_name>.rst or <job_name>-#.rst (if using MPI)) or not?
     Data Type: boolean
     Default Value: false
+    ```
+* `restart_limiters`
+    ```
+    Description: Are you starting the limiter values from a previous run
+                 (starts from <job_name>.rst or <job_name>-#.rst (if using MPI)) or not?
+    Data Type: boolean
+    Default Value: false
+    Note: If a previous run does not use a limiter, then setting this to be true will cause issues.
+    ```
+* `restart_wall_distance`
+    ```
+    Description: Are you starting the wall distance values from a previous run
+                 (starts from <job_name>.rst or <job_name>-#.rst (if using MPI)) or not?
+    Data Type: boolean
+    Default Value: true
     ```
 * `restart_save_freq`
     ```
     Description: How often do you want to output a restart file
-                 (<job_name>_[ab].rst)?
+                 (<job_name>_[ab].rst or <job_name>-#._[ab].rst(if using MPI))?
     Data Type: integer
     Default Value: -1
     Special Values: -1 - only save at the final iteration
@@ -89,6 +105,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: integer
     Default Value: -1
     Special Value: -1 - only save the final force
+    ```
+* `write_final_soln`
+    ```
+    Description: Should SENSEI write the solution at the final step or not?
+    Data Type: boolean
+    Default Value: T
     ```
 
 # grid
@@ -203,7 +225,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: string
     Default Value: 'muscl'
     Possible Values: 'muscl'
-                     'kexact' (Currently disabled)
+                     'kexact' (Not fully implemented independently, may need to use it with the reconstruction)
                      'dseno'  (Currently disabled)
     ```
 * `flux_scheme`
@@ -249,13 +271,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: integer
     Default Value: -1
     Special Values: -1 - start higher order
+    Note: Not sure whether this variable is still valid or not
     ```
 * `freeze_lim`
     ```
     Description: Iteration number at which to freeze the limiters.
     Data Type: integer
-    Default Value: -1
+    Default Value: 5000000
     Special Values: -1 (never freeze limiters)
+    Note: Setting the value to be -1 will cause the restart to freeze limiters in the beginning of a restart
     ```
 
 # iterative_solver
@@ -648,11 +672,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `weak_form`
     ```
-    Description: ???
+    Description: Are you using the flux form or the ghost cell form?
     Data Type: boolean
     Default Value: false
+    Note: Setting the value to be true means using the flux form, otherwise the ghost cell form.
     ```
-* `grid_order` [FIXME: defined twice]
+* `grid_order`
     ```
     Description: ???
     Data Type: integer
@@ -662,7 +687,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
     Description: ???
     Data Type: string
-    Default Value: 'cr-kexact'
+    Default Value: 'exact'
     Possible Values: ???
     ```
 * `compute_all_te`
@@ -710,30 +735,50 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: boolean
     Default Value: false
     ```
-* `linear_ete`
+* `use_ete`
     ```
-    Description: ???
-    Data Type: boolean
-    Default Value: true
-    ```
-# parallel
-* `nonoptimal_decomp`
-    ```
-    Description: ???
+    Description: Are you using the ETE to estimate error and reconstruct to a higher order solution?
     Data Type: boolean
     Default Value: false
     ```
+* `use_exact_te`
+    ```
+    Description: Are you using exact truncation error?
+    Data Type: boolean
+    Default Value: false
+    ```
+* `linear_ete`
+    ```
+    Description: Are you using the linear ETE?
+    Data Type: boolean
+    Default Value: true
+    ```
+* `n_recursive_correct`
+    ```
+    Description: Are you recursively using the ETE?
+    Data Type: boolean
+    Default Value: false
+    ```
+
+# parallel
 * `omp_nodes`
     ```
-    Description: Number of OpenMP nodes to use.
+    Description: Number of OpenMP threads to use.
     Data Type: integer
     Default Value: 1
+    Note: OpenMP is broken in SENSEI
     ```
 * `ratio_gc`
     ```
-    Description: ???
+    Description: Used for heterogeneous computing
     Data Type: real
     Default Value: 4.0
+    ```
+* `reorder_bc`
+    ```
+    Description: Whether reordering the bcs when the ROOT processor reads in all bcs in the beginning?
+    Data Type: boolean
+    Default Value: true
     ```
 
 # adjoint_setup
