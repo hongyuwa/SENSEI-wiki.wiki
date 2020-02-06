@@ -38,7 +38,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: What order scheme is desired?
     Data Type: Integer
     Default Value: 1
-    Possible Values: >= 1 (<=2 for MUSCL)
+    Possible Values: 1 or 2 (2 is for MUSCL)
     ```
 * `verbose_level`
     ```
@@ -112,6 +112,18 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: boolean
     Default Value: T
     ```
+* `show_phys_check_info`
+    ```
+    Description: Should SENSEI report warnings if there is any non-physical values?
+    Data Type: boolean
+    Default Value: F
+    ```
+* `output_yplus`
+    ```
+    Description: Should the turbulence modeling in SENSEI output the yplus value?
+    Data Type: boolean
+    Default Value: F
+    ```
 
 # grid
 * `rst_input_fmt`
@@ -133,7 +145,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 # reference
 * `dimensional`
     ```
-    Description: Do you want to run dimesnional (true) or non-dimensional (false)
+    Description: Do you want to run dimensional (true) or non-dimensional (false)
     Data Type: boolean
     Default Value: false
     ```
@@ -281,6 +293,16 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Special Values: -1 (never freeze limiters)
     Note: Setting the value to be -1 will cause the restart to freeze limiters in the beginning of a restart
     ```
+* `mean_no_limiter`
+    ```
+    Description: Whether limiters are applied to the mean flow inviscid flux?
+    Data Type: boolean
+    Default Value: T
+* `turb_1st_order`
+    ```
+    Description: Whether using 1st order for the turbulence inviscid flux?
+    Data Type: boolean
+    Default Value: T
 
 # iterative_solver
 * `which_iterative_solver`
@@ -363,7 +385,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'swb'
                      'ausm'
                      'ausm+'
-    Note: vanleer and steger-warming appear to be the most stable.
+    Note: vanleer and steger-warming appear to be the most stable, buf more oftern roe is used.
     ```
 
 # time_integration
@@ -393,6 +415,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: real
     Default Value: 1e-10
     ```
+* `first_order_lhs`
+    ```
+    Description: Do you want to use first order for the LHS?
+    Data Type: boolean
+    Default Value: true
+    ```
 * `ramp_order`
     ```
     Description: Do you want to ramp up to desired_order?
@@ -403,7 +431,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
     Description: If ramp_order then what residual level to ramp order?
     Data Type: real
-    Default Value: 0.1
+    Default Value: 1.0E-4
     Special Value: Typically 1.0E-4
     ```
 * `rk_steps`
@@ -574,7 +602,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
     Description: Exact solution to use.
     Data Type: string
-    Default Value: 'none'
+    Default Value: 'crossterm_sinusoidal'
     Possible Values: ???
     ```
 * `initialize_exact`
@@ -647,12 +675,6 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 * `lim_print`
     ```
     Description: Do you want to output limiter values?
-    Data Type: boolean
-    Default Value: false
-    ```
-* `turb`
-    ```
-    Description: Do you want to output turbulence values?
     Data Type: boolean
     Default Value: false
     ```
@@ -755,9 +777,9 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `n_recursive_correct`
     ```
-    Description: Are you recursively using the ETE?
-    Data Type: boolean
-    Default Value: false
+    Description: How many times do you want to recursively use the ETE?
+    Data Type: integer
+    Default Value: 0
     ```
 
 # parallel
