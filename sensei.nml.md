@@ -285,17 +285,30 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Special Values: -1 - start higher order
     Note: Not sure whether this variable is still valid or not
     ```
-* `freeze_lim`
+* `freeze_mean_lim`
     ```
-    Description: Iteration number at which to freeze the limiters.
+    Description: Iteration number at which to freeze the mean flux limiters.
     Data Type: integer
     Default Value: 5000000
-    Special Values: -1 (never freeze limiters)
-    Note: Setting the value to be -1 will cause the restart to freeze limiters in the beginning of a restart
+    Special Values: -1 (never freeze the mean flux limiters)
+    Note: Setting the value to be -1 will cause the restart to freeze mean limiters in the beginning of a restart
+    ```
+* `freeze_turb_lim`
+    ```
+    Description: Iteration number at which to freeze the turb flux limiters.
+    Data Type: integer
+    Default Value: 5000000
+    Special Values: -1 (never freeze the turb flux limiters)
+    Note: Setting the value to be -1 will cause the restart to freeze turb limiters in the beginning of a restart
     ```
 * `mean_no_limiter`
     ```
     Description: Whether limiters are applied to the mean flow inviscid flux?
+    Data Type: boolean
+    Default Value: T
+* `turb_no_limiter`
+    ```
+    Description: Whether limiters are applied to the turb flow inviscid flux?
     Data Type: boolean
     Default Value: T
 * `turb_1st_order`
