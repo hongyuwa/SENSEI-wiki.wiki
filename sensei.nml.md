@@ -301,12 +301,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Special Values: -1 (never freeze the turb flux limiters)
     Note: Setting the value to be -1 will cause the restart to freeze turb limiters in the beginning of a restart
     ```
-* `mean_no_limiter`
+* `mean_no_lim`
     ```
     Description: Whether limiters are applied to the mean flow inviscid flux?
     Data Type: boolean
     Default Value: T
-* `turb_no_limiter`
+* `turb_no_lim`
     ```
     Description: Whether limiters are applied to the turb flow inviscid flux?
     Data Type: boolean
