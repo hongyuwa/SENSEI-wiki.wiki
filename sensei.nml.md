@@ -40,6 +40,13 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 1
     Possible Values: 1 or 2 (2 is for MUSCL)
     ```
+* `temporal_order`
+    ```
+    Description: What order scheme is desired?
+    Data Type: Integer
+    Default Value: 1
+    Possible Values: 1 or 2 (2 is for MUSCL)
+    ```
 * `verbose_level`
     ```
     Description: What level of warnings do you want?
@@ -451,8 +458,17 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
     Description: Number of Runge-Kutta  steps for explicit scheme
     Data Type: integer
-    Default Value: 4
-    Special Values: usually 1,2, or 4
+    Default Value: 0
+    Special Values: usually 0, 1, 2, 3, or 4
+    Note: implicit backward Euler requires temporal_order = 1 and rk_steps = 0
+          three point backward requires temporal_order = 2 and rk_steps = 1
+          implicit RK multi-step requires temporal_order = 2 or 4, and rk_steps = 1, 2 or 3
+          explicit RK multi-step requires temporal_order = 1, 2 or 4, and rk_steps = 1, 2 or 4
+          for implicit RK multi-step, if temporal_order = 2, rk_steps = 1 or 2
+                                      if temporal_order = 4, rk_steps = 3
+          for explicit RK multi-step, if temporal_order = 1, rk_steps = 1
+                                      if temporal_order = 2, rk_steps = 2
+                                      if temporal_order = 4, rk_steps = 4 
     ```
 * `cfl_init`
     ```
