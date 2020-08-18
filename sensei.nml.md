@@ -42,10 +42,10 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `temporal_order`
     ```
-    Description: What order scheme is desired?
+    Description: What order scheme is desired for the temporal terms?
     Data Type: Integer
     Default Value: 1
-    Possible Values: 1 or 2 (2 is for MUSCL)
+    Possible Values: 1 or 2
     ```
 * `verbose_level`
     ```
