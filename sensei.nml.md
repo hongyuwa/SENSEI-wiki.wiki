@@ -461,14 +461,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: 0
     Special Values: usually 0, 1, 2, 3, or 4
     Note: implicit backward Euler requires temporal_order = 1 and rk_steps = 0
-          three point backward requires temporal_order = 2 and rk_steps = 1
+          three point backward requires temporal_order = 2 and rk_steps = 0
           implicit RK multi-step requires temporal_order = 2 or 4, and rk_steps = 1, 2 or 3
           explicit RK multi-step requires temporal_order = 1, 2 or 4, and rk_steps = 1, 2 or 4
-          for implicit RK multi-step, if temporal_order = 2, rk_steps = 1 or 2
-                                      if temporal_order = 4, rk_steps = 3
-          for explicit RK multi-step, if temporal_order = 1, rk_steps = 1
-                                      if temporal_order = 2, rk_steps = 2
-                                      if temporal_order = 4, rk_steps = 4 
+          for implicit RK multi-step, if temporal_order = 2, rk_steps = 1 or 2 or 3
+          for explicit RK multi-step, if temporal_order = 1, rk_steps = 1 or 2 or 4
+
     ```
 * `cfl_init`
     ```
