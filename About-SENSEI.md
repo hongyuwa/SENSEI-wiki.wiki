@@ -53,5 +53,7 @@ This sub cell has six faces, two at cell centers and four centered on cell edges
 All the references related to SENSEI can be found at https://drive.google.com/drive/u/0/folders/15fUBQCm8ThA9SyxBWPA-vrx7HuTzIOxV. Please e-mail weich97@vt.edu to get an access to the drive.
 
 [1] Joseph M Derlaga, Tyrone Phillips, and Christopher J Roy. Sensei computational fluid dynamics code: a case study in modern fortran software development. In 21st AIAA Computational Fluid Dynamics Conference, 2013.
+
 [2] Charles W Jackson, William C Tyson, and Christopher J Roy. Turbulence model implementation and verification in the sensei cfd code. In AIAA Scitech 2019 Forum, 2019.
+
 [3] Weicheng Xue, Hongyu Wang, and Christopher J Roy. Code verification for 3d turbulence modeling in parallel sensei accelerated with mpi. In AIAA Scitech 2020 Forum, 2020.
