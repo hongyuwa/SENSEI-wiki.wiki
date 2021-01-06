@@ -57,3 +57,15 @@ All the references related to SENSEI can be found at https://drive.google.com/dr
 [2] Charles W Jackson, William C Tyson, and Christopher J Roy. Turbulence model implementation and verification in the sensei cfd code. In AIAA Scitech 2019 Forum, 2019.
 
 [3] Weicheng Xue, Hongyu Wang, and Christopher J Roy. Code verification for 3d turbulence modeling in parallel sensei accelerated with mpi. In AIAA Scitech 2020 Forum, 2020.
+
+[4] Weicheng Xue, Honyu Wang, and Christopher J Roy. Code Verification for 2D Unsteady Flows in SENSEI. In AIAA Scitech 2021 Forum, 2021.
+
+[5] Hongyu Wang, Weicheng Xue, and Christopher J Roy. Error Transport Equation Implementation in the SENSEI CFD Code. In AIAA Scitech 2021 Forum, 2020.
+
+[6] Hongyu Wang, Weicheng Xue, and Christopher J Roy. Discretization Error Estimation Using the Unsteady Error Transport Equations. In AIAA Scitech 2021 Forum, 2021.
+
+[7] Weicheng Xue, Charles W Jackson, and Christopher J Roy. Multi-cpu/gpu parallelization, optimization and machine learning based autotuning of structured grid cfd codes. In 2018 AIAA Aerospace Sciences Meeting, page 0362, 2018.
+
+[8] Weicheng Xue and Christopher J Roy. Heterogeneous computing of cfd applications on cpu-gpu platforms using openacc directives. In AIAA Scitech 2020 Forum, page 1046, 2020.
+
+[9] Weicheng Xue, Charles W Jackson, and Christopher J Roy. An Improved Framework of GPU Computing for CFD Applications on Structured Grids using OpenACC. arXiv:2012.02925
