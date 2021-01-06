@@ -38,17 +38,13 @@ The first is the node indices, that go from 1 to imax, jmax, or kmax.
 The second is the cell indices, which go from 1 to i_cells, j_cells, or k_cells.
 This looks something like:
 
-GC 0 |*****cell 1*****|*****cell 2*****| ..... |*****cell i_cells-1*****|*****cell i_cells*****| GC i_cells+1
+GC -1 | GC 0 |*****cell 1*****|*****cell 2*****| ..... |*****cell i_cells-1*****|*****cell i_cells*****| GC i_cells+1 | GC i_cells +2
 
-node 1           node 2           node 3  node i_cells-2           node icells-1          node imax
+    node 0  node 1           node 2           node 3  node i_cells-1           node icells          node imax      node imax+1
 
-Where, GC stands for ghost cell.
+Where, GC stands for ghost cell. In SENSEI, two layers of ghost cells are used. Node 0 and node imax+1 are created through extrapolation so they are not from the grid (.grd) file.
 
-The viscous flux requires a special sub grid, where control volumes are centered on each cell face.
-In SENSEI, the volumes are indexed by a direction and which cell/node they correspond to.
-This means that a sub cell centered on a xi face that goes between cells (1,3,4) and (2,3,4) would be indexed to (2,3,4)
-since it is centered at node 2, the node between cells (1,:,:) and (2,:,:).
+The viscous flux requires a special sub grid, where control volumes are centered on each cell face. This is because the Green-Gauss gradients are applied to calculate the gradients on each cell face.
+In SENSEI, the volumes are indexed by a direction and which cell/node they correspond to. This means that a sub cell centered on a xi face that goes between cells (1,3,4) and (2,3,4) would be indexed to (2,3,4) since it is centered at node 2, the node between cells (1,:,:) and (2,:,:).
 
-This sub cell has six faces, two at cell centers and four centered on cell edges.
-For our example, the xi faces of (1,3,4) and (2,3,4), these are the two cell centered faces and have cell centered indices.
-The eta and zeta faces are a little trickier to describe.
+This sub cell has six faces, two at cell centers and four centered on cell edges. For our example, the xi faces of (1,3,4) and (2,3,4), these are the two cell centered faces and have cell centered indices.
