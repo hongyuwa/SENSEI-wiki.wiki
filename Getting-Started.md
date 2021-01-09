@@ -54,7 +54,7 @@ export LD_LIBRARY_PATH=$OMPI_GCC_BASE/lib:$LD_LIBRARY_PATH
 
 ## Setting up on VT ARC
 
-## NewRiver
+### NewRiver
 
 ## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
