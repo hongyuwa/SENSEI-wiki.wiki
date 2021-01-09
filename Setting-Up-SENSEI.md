@@ -14,7 +14,7 @@ each clone is it's own repository.
 This means that you can commit to your local repository before pushing to the global repository, allowing you
 to check your work and only push information when you're ready.
 
-For more information about git and setting git up read Joe's guide to Git. TODO: turn this into a wiki page
+For more information about git and setting git up please search online.
 
 ### Cloning on Linux
 
