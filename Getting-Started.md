@@ -64,6 +64,9 @@ ssh -X your_PID@tinkercliffs1.arc.vt.edu
 
 ### NewRiver
 
+```js
+Apply nodes (interactive mode): qsub -I -lnodes=1:ppn=12 -q normal_q -l walltime=12:00:00 -W group_list=newriver -A vt_aoe_dl
+```
 
 ## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
