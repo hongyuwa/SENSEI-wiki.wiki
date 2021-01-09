@@ -51,7 +51,7 @@ These are typically `release` (or `opt`) and `debug` in the top level of the SEN
 There are two steps for building SENSEI with CMake.
 In the build directory run the following:
 ```sh
-cmake /path/to/SENSEI/  # the path can be relative (typically ../)
+cmake /path_to_SENSEI/  # the path can be relative (typically ../)
 make
 ```
 
