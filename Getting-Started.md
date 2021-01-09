@@ -42,6 +42,13 @@ export LD_LIBRARY_PATH=/home/roycfd/Software/lapack/lapack-3.7.0:$LD_LIBRARY_PAT
 ```js
 export PFUNIT=/home/roycfd/Software/pFUnit;
 ```
+- Prepend our OpenMPI compiler collection and its libraries to our path:
+
+```js
+export OMPI_GCC_BASE=/home/roycfd/Software/openmpi/openmpi-1.10.3;
+export PATH=$OMPI_GCC_BASE/bin:$PATH
+export LD_LIBRARY_PATH=$OMPI_GCC_BASE/lib:$LD_LIBRARY_PATH
+```
  - Run 'source .bashrc' to activate them
  - Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
 
