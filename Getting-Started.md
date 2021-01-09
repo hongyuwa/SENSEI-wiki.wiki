@@ -73,6 +73,18 @@ qsub -I -lnodes=1:ppn=12 -q normal_q -l walltime=12:00:00 -W group_list=newriver
 You can change node number, ppn (processor per node) and walltime. your_allocation is the allocation you have on ARC.
 
 
+- Load modules:
+
+```js
+module load gcc/5.2.0 openmpi/2.0.0 cmake/3.8.2
+module load openblas/0.2.2
+```
+
+After loading the modules listed above, you can start to run your case. 
+Run a case with SENSEI: first cd to the directory in which you store your cases;
+  then, mpirun -np 4 ~/SENSEI (You can change how many cores you want to use. Also, you need to include the correct path where    
+  you place the SENSEI executable)
+
 ## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
