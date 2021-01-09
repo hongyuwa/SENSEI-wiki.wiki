@@ -40,7 +40,7 @@ export LD_LIBRARY_PATH=/home/roycfd/Software/lapack/lapack-3.7.0:$LD_LIBRARY_PAT
 - In addition, the location of the pFUnit directory must be known:
 
 ```js
-export PFUNIT=/home/roycfd/Software/pfunit;
+export PFUNIT=/home/roycfd/Software/pFUnit;
 ```
  - Run 'source .bashrc' to activate them
  - Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
