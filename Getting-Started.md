@@ -9,10 +9,10 @@
 - Git installed on your system
 - [[GCC|GCC]] >= 6.2.0 (maybe can be relaxed)
 - A text editor, Vim, gVim, Emacs, etc...
-- LAPACK
-- [[pFunit|pFunit]] (if doing testing)
+- LAPACK (LAPACK has been installed at roycfd, which is a directory: /home/roycfd/ . LAPACK can be sourced and included using: export LD_LIBRARY_PATH=/home/roycfd/Software/lapack/lapack-3.7.0:$LD_LIBRARY_PATH)
+- [[pFunit|pFunit]] (if doing testing. pFunit can be found here: /home/roycfd/Software/pFUnit)
 
-For more information on using Git, see Joe's Guide to Git.
+For more information on using Git, please search online.
 
 ## Setting up your bashrc
 
