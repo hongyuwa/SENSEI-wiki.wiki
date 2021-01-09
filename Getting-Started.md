@@ -6,6 +6,7 @@
 - [Setting up your text editor](#setting-up-your-text-editor)
 
 ## Prerequisites
+- roycfd has a lot of packages installed, so you may not be worried about installing a lot of packages, but you may need to source them.
 - Git installed on your system
 - [[GCC|GCC]] >= 6.2.0 (maybe can be relaxed)
 - A text editor, Vim, gVim, Emacs, etc...
