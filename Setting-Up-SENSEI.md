@@ -21,7 +21,7 @@ For more information about git and setting git up please search online.
 To clone SENSEI, open a terminal and run the following:
 
 ```js
-git clone git@github.com:/cjroy/SENSEI.git
+git clone https://github.com/cjroy/SENSEI.git
 ```
 
 This will create a directory called SENSEI within your 'path-to-local-repository'.
