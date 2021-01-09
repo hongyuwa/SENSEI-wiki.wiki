@@ -83,6 +83,45 @@ module load openblas/0.2.2
 After loading the modules listed above, you can start to run your case. 
 Run a case with SENSEI: first cd to the directory in which you store your cases; then, mpirun -np 4 ~/SENSEI (You can change how many cores you want to use. Also, you need to include the correct path where you place the SENSEI executable)
 
+### Cascades
+
+- Apply nodes (interactive mode):
+
+```js
+salloc --time=2:00:00 --partition=normal_q -N 1 -n 8 --account=your_allocation
+```
+
+- Load modules:
+
+```js
+module load gcc/7.3.0 cmake/3.8.2
+module load openmpi/3.1.2 openblas/0.3.6
+```
+
+After loading the modules listed above, you can start to run your case. 
+Run a case with SENSEI: first cd to the directory in which you store your cases; then, mpirun -np 4 ~/SENSEI (Similar as that on Newriver, you can change how many cores you want to use. Also, you need to use the executable for Cascades, instead of Newriver)
+
+### TinkerCliffs
+
+- Apply nodes (interactive mode):
+
+```js
+salloc --time=20:00:00 --partition=normal_q -N 1 -n 8 --account=your_allocation
+```
+
+- Load modules:
+
+```js
+module load foss
+module load CMake/3.16.4-GCCcore-9.3.0
+```
+
+Use the executable on TinkerCliffs to run your case there.
+
+### Check your allocation info.
+
+https://www.arc.vt.edu/wp-admin/edit.php?post_type=project2&page=approved_allocations
+
 ## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
 See the following for helpful configuration files.
