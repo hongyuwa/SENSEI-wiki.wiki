@@ -64,9 +64,14 @@ ssh -X your_PID@tinkercliffs1.arc.vt.edu
 
 ### NewRiver
 
+- Apply nodes (interactive mode):
+
 ```js
-Apply nodes (interactive mode): qsub -I -lnodes=1:ppn=12 -q normal_q -l walltime=12:00:00 -W group_list=newriver -A vt_aoe_dl
+qsub -I -lnodes=1:ppn=12 -q normal_q -l walltime=12:00:00 -W group_list=newriver -A your_allocation
 ```
+
+You can change node number, ppn (processor per node) and walltime. your_allocation is the allocation you have on ARC.
+
 
 ## Setting up your text editor
 By default, the AOE CFD lab computers should have Vim/gVim 7.2 and Emacs 23.1.
