@@ -2,7 +2,7 @@
 
 - [Prerequisites](#prerequisites)
 - [Setting up your bashrc](#setting-up-your-bashrc)
-- [Setting up on NCSU ARC](#setting-up-on-ncsu-arc) 
+- [Setting up on VT ARC](#setting-up-on-vt-arc) 
 - [Setting up your text editor](#setting-up-your-text-editor)
 
 ## Prerequisites
