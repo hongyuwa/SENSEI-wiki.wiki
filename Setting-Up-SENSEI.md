@@ -89,15 +89,25 @@ If necessary then the `make` command will re-run `cmake` for you and regenerate 
 
 Below is an example of a full debug build:
 ```sh
-cd /path/to/SENSEI
+cd /path_to_SENSEI
 mkdir debug
 cd debug
 cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_Fortran_COMPILER=gfortran -DPFUNIT=$PFUNIT ../
 make -j16
 ```
 
-Then SENSEI can be run through the command `/path/to/SENSEI/debug/bin/SENSEI`.
+Then SENSEI can be run through the command `/path_to_SENSEI/debug/bin/SENSEI`.
 
+If you want to use MPI for SENSEI, then an example of a full release build is given below:
+```sh
+cd /path_to_SENSEI
+mkdir release
+cd release
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_Fortran_COMPILER=mpifort ../
+make -j16
+```
+
+Be sure that you have included the path of OpenMPI to your library path.
 
 ## Help! I broke the build!
 If something has gone wrong with the build (very uncommon) or you just want to do a clean build you can run `make clean`.
