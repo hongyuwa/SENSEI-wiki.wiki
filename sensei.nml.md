@@ -279,9 +279,23 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                     1/2 - Leonard's QUICK
                     1   - central
     ```
-* `flux_lim`
+* `mean_flux_lim`
     ```
-    Description: Flux limiter to use.
+    Description: Mean flow flux limiter to use.
+    Data Type: string
+    Default Value: 'none'
+    Possible Values: 'none'
+                     'ospre'
+                     'vanalbada'
+                     'vanleer'
+                     'minmod'
+                     'superbee'
+                     'michalak'
+                     'first_order'
+    ```
+* `turb_flux_lim`
+    ```
+    Description: Turbulence flow flux limiter to use.
     Data Type: string
     Default Value: 'none'
     Possible Values: 'none'
