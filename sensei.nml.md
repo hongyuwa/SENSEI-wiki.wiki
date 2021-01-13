@@ -449,6 +449,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Tolerance for iterative residual convergence
     Data Type: real
     Default Value: 1e-10
+    Note: this is an absolute value, not relative value
     ```
 * `first_order_lhs`
     ```
