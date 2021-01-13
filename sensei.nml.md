@@ -398,15 +398,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `ilu_lfil`
     ```
-    Description: ????
+    Description: Incomplete LU Factorization w/ Fill In
     Data Type: real
-    Default Value: 40
+    Default Value: 40 (must be no less than 0)
     ```
 * `ilu_droptol`
     ```
-    Description: ????
+    Description: Incomplete LU Factorization drop tolerance
     Data Type: real
-    Default Value: 1.0E-4
+    Default Value: 1.0E-4 (must be no less than 0)
     ```
 * `jacobian`
     ```
