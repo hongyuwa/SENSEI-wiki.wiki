@@ -513,6 +513,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'EXPur'
                      'RDM'
                      'mRDM'
+    Note: For more details, please look into the code. Usually, the 'constant' scheme is used, since the CFL # can be adjusted through cfl.dat
     ```
 * `ramp_end_iter`
     ```
