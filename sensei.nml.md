@@ -132,6 +132,15 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Default Value: F
     ```
 
+# project
+* `verif`
+    ```
+    Description: This is a variable for unsteady flow code verification
+    Data Type: boolean
+    Default Value: F
+    Possible Values: T - temporal time step size is refined at the same as the spatial grid size
+                     F = temporal time step size is fixed for all levels of spatial grids
+
 # grid
 * `rst_input_fmt`
     ```
