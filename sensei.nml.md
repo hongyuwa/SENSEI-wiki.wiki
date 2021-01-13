@@ -249,7 +249,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
 # flux
 * `higher_order_scheme`
     ```
-    Description: Scheme for higher order methods.
+    Description: Scheme for higher order methods (for the spatial terms).
     Data Type: string
     Default Value: 'muscl'
     Possible Values: 'muscl'
@@ -292,14 +292,6 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
                      'superbee'
                      'michalak'
                      'first_order'
-    ```
-* `first_order`
-    ```
-    Description: Number of iterations to run first order accurate.
-    Data Type: integer
-    Default Value: -1
-    Special Values: -1 - start higher order
-    Note: Not sure whether this variable is still valid or not
     ```
 * `freeze_mean_lim`
     ```
