@@ -87,11 +87,17 @@ These files are output for every run (the frequency of output can be modified in
     * NOTE! Currently cp is: the pressure coefficient if a far-field bc or a subsonic outflow exists; or the nondimensional pressure calculated by wall_p/(0.5\*rho\*vref^2)!
 * `<job_name>-<block#>-force_history.dat`
     * Tecplot file
-    * Saves pressure and viscous force and coeffients in x, y, and z (not lift and drag)
+    * Saves pressure and viscous force and coefficients in x, y, and z (not lift and drag)
     * Saves them every <force_out_freq> iterations on the given block
     * This file will always be set up and have values even if no boundaries (0.0 forces)
 * `<job_name>-press_force.dat`
+    * Plain text file
+    * Saves all the pressure forces at boundary faces
+    * Saves at the final step
 * `<job_name>-visc_force.dat`
+    * Plain text file
+    * Saves all the viscous forces at boundary faces
+    * Saves at the final step
 
 ### Exact Solution Files
 These files will only be output if an exact solution is being used.
