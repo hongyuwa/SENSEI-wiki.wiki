@@ -679,30 +679,24 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `flux_source`
     ```
-    Description: Use the weak (true) or strong (formulation) to calculate the
+    Description: Use the weak (true) or strong (false) to calculate the
                  source term
     Data Type: boolean
     Default Value: true
-    ```
-* `grid_qorder` [not sure if this is actually implemented for anything other
-                 than 1]
-    ```
-    Description: Order to represent geometry.
-    Data Type: integer
-    Default Value: 1
-    Possible Values: [1,???]
     ```
 * `expfan_origin`
     ```
     Description: Corner location for the expansion fan case
     Data Type: real, dimension(2)
     Default Value: 2*-0.4
+    Note: this is for the expansion fan MMS case
     ```
 * `shock_origin`
     ```
     Description: Corner location for the shock case
     Data Type: real, dimension(2)
     Default Value: 2*0.0
+    Note: this is for the shock MMS case
     ```
 
 # tecplot_io
