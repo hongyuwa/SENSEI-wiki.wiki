@@ -582,7 +582,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `reject_local_update`
     ```
-    Description: ????
+    Description: This variable may not be used. Setting it to be True for unsteady simulations
     Data Type: boolean
     Default Value: false
     ```
@@ -651,7 +651,12 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Exact solution to use.
     Data Type: string
     Default Value: 'crossterm_sinusoidal'
-    Possible Values: ???
+    Possible Values:
+    Note: there are multiple possible values for exact_solution, including:
+    'crossterm_sinusoidal': crossterm sinusoial MMS (steady)
+    'crossterm_sinusoidal_unsteady': crossterm sinusoial MMS (unsteady)
+    'es_2Dunsteady_vortex': 2D Euler convecting flow (unsteady)
+    etc.
     ```
 * `initialize_exact`
     ```
