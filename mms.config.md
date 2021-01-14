@@ -27,10 +27,6 @@ For a more in depth discussion of each of the MS look in the header of each modu
     Inputs: a1-a20  length (this line is repeated 5 times, once for each prim variable)
     Default Values: Supersonic case (see file)
 
-### External
-Not sure what this one is for???
-
-
 ## Flowlike Solutions
 
 ### Supersonic Vortex Flow
