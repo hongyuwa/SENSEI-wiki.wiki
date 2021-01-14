@@ -733,6 +733,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 
 # te_estimation
+Note: this scope is only for truncation error estimation
 * `kexact_order`
     ```
     Description: ???
