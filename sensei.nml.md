@@ -831,19 +831,6 @@ Note: this scope is only for truncation error estimation
     ```
 
 # parallel
-* `omp_nodes`
-    ```
-    Description: Number of OpenMP threads to use.
-    Data Type: integer
-    Default Value: 1
-    Note: OpenMP is broken in SENSEI
-    ```
-* `ratio_gc`
-    ```
-    Description: Used for heterogeneous computing
-    Data Type: real
-    Default Value: 4.0
-    ```
 * `reorder_bc`
     ```
     Description: Whether reordering the bcs when the ROOT processor reads in all bcs in the beginning?
