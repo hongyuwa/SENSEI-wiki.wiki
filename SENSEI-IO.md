@@ -84,7 +84,7 @@ These files are output for every run (the frequency of output can be modified in
     * Saves the force on the surfaces every `force_out_freq` iterations
     * This are 3D surface plots of the forces on the boundaries (can be manipulated to create cp vs x 2D plots)
     * This file will always be set up but will be empty if there are no boundaries
-    * NOTE! Currently cp is: the pressure coefficient if a far-field bc or a subsonic outflow exists; or the nondimensional pressure calculated by wall_p/(0.5*rho*vref^2)!
+    * NOTE! Currently cp is: the pressure coefficient if a far-field bc or a subsonic outflow exists; or the nondimensional pressure calculated by wall_p/(0.5\*rho\*vref^2)!
 * `<job_name>-<block#>-force_history.dat`
     * Tecplot file
     * Saves pressure and viscous force and coeffients in x, y, and z (not lift and drag)
