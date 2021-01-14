@@ -774,7 +774,7 @@ Note: this scope is only for truncation error estimation
     ```
 * `interp_order`
     ```
-    Description: ???
+    Description: Interpolation order?
     Data Type: integer
     Default Value: 1
     ```
