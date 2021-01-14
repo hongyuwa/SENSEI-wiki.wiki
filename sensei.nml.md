@@ -794,14 +794,14 @@ Note: this scope is only for truncation error estimation
 # de_estimation
 * `residual_de_method`
     ```
-    Description: ???
+    Description: whether to use defect correction or ete, or only calculate truncation error?
     Data Type: string
     Default Value: 'none'
-    Possible Values: ???
+    Possible Values: "dc", "ete", "te only"
     ```
 * `compute_residual_de`
     ```
-    Description: ???
+    Description: whether to compute discretization error or not (for MMS)
     Data Type: boolean
     Default Value: false
     ```
