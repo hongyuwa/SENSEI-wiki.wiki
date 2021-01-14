@@ -54,7 +54,8 @@ These files are output for every run (the frequency of output can be modified in
 * `<job_name>.primal.residual_history.dat`
     * Provides the following every `residual_print_freq` iterations:
         * Iteration #
-        * Current CFL value
+        * Mean flow CFL value
+        * Turbulence flow CFL value
         * LHS primal order
         * RHS primal order
         * L2 norm of residual for each equation
