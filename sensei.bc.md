@@ -88,7 +88,7 @@ Beta is angle from x axis to b in degrees (sideslip angle).
 
 		xi_start  xi_end  eta_start  eta_end  [zeta_start  zeta_end] block#
 
-This boundary condition only works when boundary is physically touching (like c- or o-grids or multi-block). Does not work for periodic BCs. The order of the start and end indices does not matter and they should all be positive (unlike gridgen's BC). The code will check all of the corners and match them up appropriately.
+This boundary condition only works when boundary is physically touching (like c- or o-grids or multi-block). The order of the start and end indices does not matter and they should all be positive (unlike gridgen's BC). The code will check all of the corners and match them up appropriately.
 
 * -2 = pressure jump [not working currently]
 
