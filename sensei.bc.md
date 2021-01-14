@@ -18,7 +18,7 @@ Then the next nBC lines specify the boundary conditions.
 
 
 # BC Line
-Each BC line starts with 2*dimension numbers, which are the start and end indices for the nodes that the BC applies to.
+Each BC line starts with a boundary name first, followed by 2*dimension numbers, which are the start and end indices for the nodes that the BC applies to.
 For example for a 3D case the first 6 numbers are ```xi_start  xi_end  eta_start  eta_end  zeta_start  zeta_end```
 If 2D then there would only be the first 4 terms.
 
