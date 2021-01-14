@@ -574,7 +574,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Data Type: boolean
     Default Value: false
     ```
-* `convergence_tolerance`
+* `check_soln_tolerance`
     ```
     Description: Residual level to stop checking solution physicality
     Data Type: real
