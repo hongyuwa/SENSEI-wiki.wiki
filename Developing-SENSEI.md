@@ -171,7 +171,7 @@ Then you can add the test target to make the test executable with the command `a
 
 Now you can rebuild your code with only the make command in your build dir because it will rerun cmake for you.  Make sure that you commit the new and modified `CMakeLists.txt` files so that other people can build your new stuff.
 
-The macros are located in `/path/to/SENSEI/cmake/macros` if you are interested but these should not need to be modified.
+The macros are located in `/path_to_SENSEI/cmake/macros` if you are interested but these should not need to be modified.
 
 Take a look through the source code to figure out how to do this if you get confused but it is much easier than autotools.
 
