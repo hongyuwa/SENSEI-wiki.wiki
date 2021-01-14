@@ -492,7 +492,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     ```
 * `cfl_max`
     ```
-    Description: Maximum CFL number for solve (this may not be used?).
+    Description: Maximum CFL number for solve.
     Data Type: real
     Default Value: 1000000.0
     ```
@@ -532,24 +532,28 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: Constant for CFL advancement scheme.
     Data Type: real
     Default Value: 1.0E-2
+    Note: For more details, please look into the code.
     ```
 * `expur_beta`
     ```
     Description: Constant for CFL advancement scheme.
     Data Type: real
     Default Value: 1.05
+    Note: For more details, please look into the code.
     ```
 * `expur_kappa`
     ```
     Description: Constant for CFL advancement scheme.
     Data Type: real
     Default Value: 0.1
+    Note: For more details, please look into the code.
     ```
 * `rdm_beta`
     ```
     Description: Constant for CFL advancement scheme.
     Data Type: real
     Default Value: 2.0
+    Note: For more details, please look into the code.
     ```
 * `prescribed_dt`
     ```
