@@ -1,4 +1,4 @@
-An example mms.config file is given in `/path/to/SENSEI/src/mms/`.
+An example mms.config file is given in `SENSEI_Test_Cases`.
 This file can contain the settings for multiple different manufactured solutions (MS) and even several different versions (instances) of the same MS.
 Each MS is a section and then there can be as many sections as desired (one for each type of MS).
 Each section will have the following format.
