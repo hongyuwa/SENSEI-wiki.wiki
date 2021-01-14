@@ -24,7 +24,7 @@ For a more in depth discussion of each of the MS look in the header of each modu
 ### Simple Sinusoidal
 ### Crossterm Sinusoidal
     Name: crossterm_sinusoidal
-    Inputs: a1-a19  length (this line is repeated 5 times, once for each prim variable)
+    Inputs: a1-a20  length (this line is repeated 5 times, once for each prim variable)
     Default Values: Supersonic case (see file)
 
 ### External
