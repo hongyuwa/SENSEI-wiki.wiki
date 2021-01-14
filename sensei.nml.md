@@ -669,7 +669,7 @@ TODO: make a script and format namelist.F90 so that this list is automatically g
     Description: MMS case to use.
     Data Type: int
     Default Value: -1
-    Possible Values: -1 - use default values
+    Possible Values: it depends on what you have in your mms.config
     ```
 * `mms_config_file`
     ```
