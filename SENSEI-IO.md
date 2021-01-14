@@ -90,8 +90,8 @@ These files are output for every run (the frequency of output can be modified in
     * Saves pressure and viscous force and coeffients in x, y, and z (not lift and drag)
     * Saves them every <force_out_freq> iterations on the given block
     * This file will always be set up and have values even if no boundaries (0.0 forces)
-*`<job_name>-press_force.dat`
-*`<job_name>-visc_force.dat`
+* `<job_name>-press_force.dat`
+* `<job_name>-visc_force.dat`
 
 ### Exact Solution Files
 These files will only be output if an exact solution is being used.
