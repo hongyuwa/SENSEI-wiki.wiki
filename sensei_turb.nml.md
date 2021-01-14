@@ -25,6 +25,12 @@ This namelist will only be read if the flow equation is set to RANS.
     Data Type: boolean
     Default Value: F
     ```
+* `first_order_turb`
+    ```
+    Description: Are you using the first-order (true) or second-order (F) for the turbulence equations?
+    Data Type: boolean
+    Default Value: F
+    ```
 
 # sa (only read if 'sa')
 * `nutilde_inflow`
@@ -52,6 +58,12 @@ This namelist will only be read if the flow equation is set to RANS.
     Description: Set it to true, then you are using the SST-V model, otherwise SST
     Data Type: boolean
     Default Value: F
+    ```
+* `turb_vel_sf`
+    ```
+    Description: The scaling factor for turbulence reference velocity
+    Data Type: double 
+    Default Value: 1.00
     ```
 
 # turb_output
