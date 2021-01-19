@@ -52,7 +52,7 @@ export LD_LIBRARY_PATH=$OMPI_GCC_BASE/lib:$LD_LIBRARY_PATH
 - Run 'source .bashrc' to activate them
 - Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
 
-## Or, if you want to use my .bashrc directly
+## Or, if you want to use the following .bashrc directly (You may optimize it based on your own need)
 
 ```js
 case $- in
