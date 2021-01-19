@@ -49,10 +49,10 @@ export OMPI_GCC_BASE=/home/roycfd/Software/openmpi/openmpi-1.10.3;
 export PATH=$OMPI_GCC_BASE/bin:$PATH
 export LD_LIBRARY_PATH=$OMPI_GCC_BASE/lib:$LD_LIBRARY_PATH
 ```
- - Run 'source .bashrc' to activate them
- - Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
+- Run 'source .bashrc' to activate them
+- Run 'gcc --version' and make sure it says 6.4.0, otherwise you may have a typo.
 
-- Or, if you want to use my .bashrc directly
+## Or, if you want to use my .bashrc directly
 
 ```js
 case $- in
